@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Desligamento - JAM ENGENHARIA</title>
+    <meta charset="utf-8">
+    
+    <link rel="icon" href="caminho_do_seu_favicon.ico" type="image/x-icon">
+    
+    <link type="text/css" href="/portal/resources/style-guide/css/fluig-style-guide.min.css" rel="stylesheet" />
+    
+    <style>
+        body, html, .fluig-style-guide { background: linear-gradient(135deg, #e6eef5 0%, #d5dfe8 100%) !important; min-height: 100vh; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+        .fluig-style-guide form { padding: 40px 20px; max-width: 98%; margin: 0 auto; }
+        .fluig-style-guide .page-header { background-color: #ffffff !important; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06) !important; border-bottom: none !important; border-top: 6px solid #2C75B9 !important; text-align: center; margin-bottom: 35px; }
+        .fluig-style-guide .page-header h2 { font-weight: 800 !important; color: #F29620 !important; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; }
+        .fluig-style-guide .panel { border: none !important; border-radius: 12px !important; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important; margin-bottom: 30px; background-color: #ffffff; overflow: hidden; }
+        .fluig-style-guide .panel-heading { background-color: #2C75B9 !important; border-bottom: none; padding: 18px 25px; }
+        .fluig-style-guide #divAnalise .panel-heading { background-color: #F29620 !important; }
+        .fluig-style-guide #divReabertura .panel-heading { background-color: #1e5283 !important; }
+        .fluig-style-guide .panel-title { font-size: 17px !important; font-weight: 700 !important; color: #ffffff !important; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; }
+        .fluig-style-guide .panel-title .fluigicon { margin-right: 10px; font-size: 20px; color: #ffffff !important; }
+        .fluig-style-guide .panel-body { padding: 30px 25px; }
+        .fluig-style-guide .form-control { border-radius: 8px !important; border: 1.5px solid #d1d8e0 !important; box-shadow: none !important; padding: 10px 15px !important; height: auto; color: #444 !important; transition: all 0.3s ease; }
+        .fluig-style-guide .form-control:focus { border-color: #F29620 !important; box-shadow: 0 0 0 4px rgba(242, 150, 32, 0.15) !important; }
+        .fluig-style-guide .form-control[readonly], .fluig-style-guide .form-control[disabled] { background-color: #f4f6f9 !important; color: #7a828a !important; border-color: #e2e7ec !important; cursor: not-allowed; font-weight: 500; }
+        .fluig-style-guide label { font-weight: 700 !important; color: #2C75B9 !important; margin-bottom: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+    </style>
+</head>
+<body>
+<div class="fluig-style-guide">
+    <form name="form" role="form">
+        <div class="container-fluid">
+            
+            <div class="page-header">
+                <h2>SOLICITAÇÃO DE DESLIGAMENTO</h2>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fluigicon fluigicon-user-config fluigicon-sm"></i> Dados do Solicitante</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-3 form-group">
+                            <label for="nSolicitacao">N. Solicitação</label>
+                            <input type="text" class="form-control" name="nSolicitacao" id="nSolicitacao" readonly>
+                        </div>
+                        <div class="col-md-3 form-group">
+                            <label for="dataAbertura">Data Abertura</label>
+                            <input type="text" class="form-control" name="dataAbertura" id="dataAbertura" readonly>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="solicitante">Solicitante</label>
+                            <input type="text" class="form-control" name="solicitante" id="solicitante" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fluigicon fluigicon-user fluigicon-sm"></i> Dados do Colaborador</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-4 form-group">
+                            <label for="empresaColab">Empresa-Filial</label>
+                            <input type="zoom" id="empresaColab" name="empresaColab"
+                                   data-zoom="{
+                                       'displayKey':'NOME',
+                                       'datasetId':'ds_empresaFilial',
+                                       'maximumSelectionLength':'1',
+                                       'placeholder':'Pesquise a empresa/filial...',
+                                       'fields':[
+                                           {'field':'NOME', 'label':'Nome da Empresa', 'standard':'true','search':'true'}
+                                       ]
+                                   }" class="form-control" />
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="dptoObraColab">Dpto/Obra</label>
+                            <input type="zoom" id="dptoObraColab" name="dptoObraColab"
+                                   data-zoom="{
+                                       'displayKey':'NOME',
+                                       'datasetId':'ds_dptoObra',
+                                       'maximumSelectionLength':'1',
+                                       'placeholder':'Pesquise o dpto/obra...',
+                                       'fields':[
+                                           {'field':'CODIGO', 'label':'Código'},
+                                           {'field':'NOME', 'label':'Nome do Dpto/Obra', 'standard':'true'}
+                                       ]
+                                   }" class="form-control" />
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="nomeColaborador">Nome do Colaborador</label>
+                            <input type="zoom" id="nomeColaborador" name="nomeColaborador"
+                                   data-zoom="{
+                                       'displayKey':'NOME',
+                                       'datasetId':'ds_colaboradores',
+                                       'maximumSelectionLength':'1',
+                                       'placeholder':'Pesquise o colaborador...',
+                                       'fields':[
+                                           {'field':'MATRICULA', 'label':'Matrícula'},
+                                           {'field':'NOME', 'label':'Nome', 'standard':'true'}
+                                       ]
+                                   }" class="form-control" />
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-3 form-group">
+                            <label for="dataAdmissao">Data da Admissão</label>
+                            <input type="date" class="form-control" name="dataAdmissao" id="dataAdmissao" readonly>
+                        </div>
+                        <div class="col-md-3 form-group">
+                            <label for="cargo">Cargo</label>
+                            <input type="text" class="form-control" name="cargo" id="cargo" readonly>
+                        </div>
+                        <div class="col-md-3 form-group">
+                            <label for="matricula">Matrícula</label>
+                            <input type="text" class="form-control" name="matricula" id="matricula" readonly>
+                        </div>
+                        <div class="col-md-3 form-group">
+                            <label for="estabilidade">Estabilidade</label>
+                            <input type="text" class="form-control" name="estabilidade" id="estabilidade" readonly>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 form-group">
+                            <label for="gestor">Gestor</label>
+                            <input type="text" class="form-control" name="gestor" id="gestor" readonly>
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="tipoFuncionario">Tipo Funcionário</label>
+                            <input type="text" class="form-control" name="tipoFuncionario" id="tipoFuncionario" readonly>
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="codSituacao">Código Situação</label>
+                            <input type="text" class="form-control" name="codSituacao" id="codSituacao" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fluigicon fluigicon-file-doc fluigicon-sm"></i> Rescisão</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label for="tipoDesligamento">Tipo de Desligamento *</label>
+                            <select class="form-control" name="tipoDesligamento" id="tipoDesligamento">
+                                <option value="">Selecione...</option>
+                                <option value="Demissao sem justa causa">Demissão sem justa causa</option>
+                                <option value="Pedido de Demissao">Pedido de Demissão</option>
+                                <option value="Termino de Contrato">Término de Contrato</option>
+                                <option value="Justa Causa">Justa Causa</option>
+                                <option value="Falecimento">Falecimento</option>
+                                <option value="Comum acordo">Comum acordo</option>
+                                <option value="Outros">Outros (especificar)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="motivoDesligamento">Motivo de Desligamento</label>
+                            <input type="text" class="form-control" name="motivoDesligamento" id="motivoDesligamento">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 form-group">
+                            <label for="dataDesligamento">Data de Desligamento</label>
+                            <input type="date" class="form-control" name="dataDesligamento" id="dataDesligamento">
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="dataPagamento">Data de Pagamento</label>
+                            <input type="date" class="form-control" name="dataPagamento" id="dataPagamento">
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="avisoPrevio">Aviso Prévio</label>
+                            <input type="text" class="form-control" name="avisoPrevio" id="avisoPrevio" value="Não se aplica">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label for="tipoAviso">Tipo de Aviso</label>
+                            <select class="form-control" name="tipoAviso" id="tipoAviso">
+                                <option value="">Selecione...</option>
+                                <option value="Trabalhado">Trabalhado</option>
+                                <option value="Indenizado">Indenizado</option>
+                                <option value="Ausencia">Ausência de Aviso</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="dataInicioAviso">Data Início Aviso</label>
+                            <input type="date" class="form-control" name="dataInicioAviso" id="dataInicioAviso">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default" id="divCheckList">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fluigicon fluigicon-form fluigicon-sm"></i> Check List Demissional</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="checkbox"><label><input type="checkbox" name="chkSolicitacaoDesligamento"> Solicitação Desligamento / Carta de pedido de demissão</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkExameDemissional"> Exame Demissional</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkDadosHomologacao"> Dados Homologação</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkComunicadoDispensa"> Comunicado de Dispensa - Aviso Prévio</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkCalculo"> Calculo</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkKitRescisao"> Kit Rescisão</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkGuiaGfd"> Guia GFD</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkValidacaoRh"> Validação RH</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkArquivosBancarios"> Arquivos Bancario / Integração Financeira</label></div>
+                    <div class="checkbox"><label><input type="checkbox" name="chkEsocial"> eSocial (S-2299/S-2399)</label></div>
+                </div>
+            </div>
+
+            <div class="panel panel-default" id="divProventos">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fluigicon fluigicon-money fluigicon-sm"></i> Proventos e Descontos</h3>
+                </div>
+                <div class="panel-body">
+                    <table class="table table-striped" tablename="tabelaProventos" nodeletebutton="false" noaddbutton="false">
+                        <thead>
+                            <tr>
+                                <th>Código Evento</th>
+                                <th>Descrição Evento</th>
+                                <th>Desconto/Provento</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input type="text" class="form-control" name="codEvento" id="codEvento" readonly>
+                                </td>
+                                <td>
+                                    <input type="zoom" class="form-control" name="descEvento" id="descEvento"
+                                           data-zoom="{
+                                               'displayKey':'DESCRICAO',
+                                               'datasetId':'ds_eventos_rescisao',
+                                               'maximumSelectionLength':'1',
+                                               'placeholder':'Pesquise o evento...',
+                                               'fields':[
+                                                   {'field':'CODIGO', 'label':'Código'},
+                                                   {'field':'DESCRICAO', 'label':'Descrição', 'standard':'true'},
+                                                   {'field':'TIPO', 'label':'Tipo (Provento/Desconto)'}
+                                               ]
+                                           }">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" name="tipoEvento" id="tipoEvento" readonly>
+                                </td>
+                                <td><input type="number" class="form-control" name="valorEvento" id="valorEvento" step="0.01"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel panel-info" id="divAnalise">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fluigicon fluigicon-checked fluigicon-sm"></i> Resposta RH</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label>Analista Responsável (RH)</label>
+                            <input type="text" name="cpRespGestor2" id="cpRespGestor2" class="form-control" readonly />
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Decisão</label>
+                            <select name="cpDecisaoRH" id="cpDecisaoRH" class="form-control">
+                                <option value="">Selecione...</option>
+                                <option value="Correto">Enviar solução</option>
+                                <option value="Incorreto">Devolver para o solicitante</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<script type="text/javascript" src="/portal/resources/js/jquery/jquery.js"></script>
+<script type="text/javascript" src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/portal/resources/style-guide/js/fluig-style-guide.min.js" charset="utf-8"></script>
+
+<script type="text/javascript">
+    function setSelectedZoomItem(selectedItem) {
+        
+        // Lógica para o Colaborador
+        if (selectedItem.inputId == "nomeColaborador") {
+            $("#matricula").val(selectedItem.MATRICULA);
+            $("#cargo").val(selectedItem.CARGO);
+            $("#dataAdmissao").val(selectedItem.DATA_ADMISSAO);
+            $("#estabilidade").val(selectedItem.ESTABILIDADE);
+            $("#gestor").val(selectedItem.GESTOR);
+            $("#tipoFuncionario").val(selectedItem.TIPO_FUNCIONARIO);
+            $("#codSituacao").val(selectedItem.COD_SITUACAO);
+            
+            // Tratamento dinâmico para os Zooms dependentes via API nativa
+            if(window["empresaColab"] && selectedItem.EMPRESA_FILIAL) {
+                window["empresaColab"].setValue(selectedItem.EMPRESA_FILIAL);
+            }
+            if(window["dptoObraColab"] && selectedItem.DPTO_OBRA) {
+                window["dptoObraColab"].setValue(selectedItem.DPTO_OBRA);
+            }
+        }
+        
+        // Lógica para a tabela Pai x Filho de Proventos/Descontos
+        if (selectedItem.inputId && selectedItem.inputId.indexOf("descEvento") > -1) {
+            var index = selectedItem.inputId.split("___")[1];
+            $("#codEvento___" + index).val(selectedItem.CODIGO);
+            $("#tipoEvento___" + index).val(selectedItem.TIPO);
+        }
+    }
+
+    function removedZoomItem(removedItem) {
+        
+        if (removedItem.inputId == "nomeColaborador") {
+            $("#matricula, #cargo, #dataAdmissao, #estabilidade, #gestor, #tipoFuncionario, #codSituacao").val("");
+            
+            // Limpa os campos Zoom dependentes
+            if(window["empresaColab"]) {
+                window["empresaColab"].clear();
+            }
+            if(window["dptoObraColab"]) {
+                window["dptoObraColab"].clear();
+            }
+        }
+        
+        if (removedItem.inputId && removedItem.inputId.indexOf("descEvento") > -1) {
+            var index = removedItem.inputId.split("___")[1];
+            $("#codEvento___" + index).val("");
+            $("#tipoEvento___" + index).val("");
+        }
+    }
+</script>
+
+</body>
+</html>
