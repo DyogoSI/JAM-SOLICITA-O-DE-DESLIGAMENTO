@@ -2,11 +2,9 @@ function createDataset(fields, constraints, sortFields) {
     var dataset = DatasetBuilder.newDataset();
 
     try {
-        // --- 1. Parâmetros da Busca ---
-        var folderId = 151; // Código da pasta "Integração RM"
-        var fileName = "GESTORES COLABORADORES POR SECAO.CSV"; // NOVO ARQUIVO ALVO
+        var folderId = 151; 
+        var fileName = "GESTORES COLABORADORES POR SECAO.CSV"; 
         
-        // Credenciais do seu usuário integrador (que tenha permissão na pasta 151)
         var adminUser = "jam-engenharia"; 
         var adminPass = "empresa2jam";  
         
@@ -15,7 +13,6 @@ function createDataset(fields, constraints, sortFields) {
         var companyId = null;
         var physicalFile = null;
 
-        // --- 2. Percorrer a pasta 151 buscando o arquivo pelo Nome ---
         var c1 = DatasetFactory.createConstraint("parentDocumentId", folderId, folderId, ConstraintType.MUST);
         var c2 = DatasetFactory.createConstraint("activeVersion", "true", "true", ConstraintType.MUST);
         var c3 = DatasetFactory.createConstraint("deleted", "false", "false", ConstraintType.MUST);
@@ -40,7 +37,6 @@ function createDataset(fields, constraints, sortFields) {
             throw "Arquivo '" + fileName + "' não encontrado dentro da pasta " + folderId;
         }
 
-        // --- 3. Conectar no Serviço SOAP ---
         var provider = ServiceManager.getService("ECMDocumentService");
         if (provider == null) {
             throw "Serviço 'ECMDocumentService' não cadastrado no Fluig.";
@@ -48,7 +44,6 @@ function createDataset(fields, constraints, sortFields) {
         var locator = provider.instantiate("com.totvs.technology.ecm.dm.ws.ECMDocumentServiceService");
         var service = locator.getDocumentServicePort();
 
-        // --- 4. Conversão para Tipos Primitivos do Java ---
         var jCompanyId = new java.lang.Integer(parseInt(companyId.toString())).intValue();
         var jDocumentId = new java.lang.Integer(parseInt(documentId.toString())).intValue();
         var jVersion = new java.lang.Integer(parseInt(version.toString())).intValue();
@@ -57,48 +52,75 @@ function createDataset(fields, constraints, sortFields) {
         var jPass = new java.lang.String(adminPass);
         var jPhysical = new java.lang.String(physicalFile);
 
-        // --- 5. Baixar o arquivo ---
-        var byteContent = service.getDocumentContent(
-            jUser, jPass, jCompanyId, jDocumentId, jUser, jVersion, jPhysical
-        );
+        var byteContent = service.getDocumentContent(jUser, jPass, jCompanyId, jDocumentId, jUser, jVersion, jPhysical);
 
         if (byteContent == null || byteContent.length === 0) {
             throw "O arquivo CSV foi encontrado, mas seu conteúdo está vazio.";
         }
 
-        // --- 6. Converter o conteúdo para Texto ---
-        // ISO-8859-1 para preservar caracteres especiais do RM
         var textoJava = new java.lang.String(byteContent, "ISO-8859-1"); 
         var textoJS = String(textoJava);
         
-        // --- 7. Processar o CSV ---
         var linhas = textoJS.split(/\r?\n/);
         var isFirstLine = true;
         var colCount = 0;
+        var colIndices = {}; 
 
         for (var i = 0; i < linhas.length; i++) {
             var line = String(linhas[i]).trim();
-            
-            // Ignora linhas em branco
             if (line === "") continue;
 
             var columns = line.split(";");
 
             if (isFirstLine) {
-                // Cria as colunas baseadas no cabeçalho (CODCOLIGADA, NOME, CODSECAO, etc.)
                 colCount = columns.length;
                 for (var c = 0; c < colCount; c++) {
-                    dataset.addColumn(String(columns[c]).replace(/^"|"$/g, '').trim());
+                    // Limpeza rigorosa: remove aspas, espaços e BOM (caracteres invisíveis de CSV)
+                    var colName = String(columns[c]).replace(/^"|"$/g, '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim().toUpperCase();
+                    dataset.addColumn(colName);
+                    colIndices[colName] = c;
                 }
                 isFirstLine = false;
             } else {
-                // Preenche as linhas de dados dos Gestores por Seção
                 var rowData = new Array();
                 for (var c = 0; c < colCount; c++) {
                     var val = (c < columns.length && columns[c] != null) ? String(columns[c]).replace(/^"|"$/g, '').trim() : "";
                     rowData.push(val);
                 }
-                dataset.addRow(rowData);
+
+                var addRow = true;
+                
+                if (constraints != null && constraints.length > 0) {
+                    for (var x = 0; x < constraints.length; x++) {
+                        var fieldName = "";
+                        var initialValue = "";
+                        
+                        // Tenta ler a constraint de forma compatível com a API Java e Rhino do Fluig
+                        try {
+                            fieldName = String(constraints[x].getFieldName()).toUpperCase();
+                            initialValue = String(constraints[x].getInitialValue()).trim().toUpperCase();
+                        } catch(e) {
+                            fieldName = String(constraints[x].fieldName).toUpperCase();
+                            initialValue = String(constraints[x].initialValue).trim().toUpperCase();
+                        }
+                        
+                        if (fieldName === "SQLLIMIT") continue;
+                        
+                        if (colIndices[fieldName] !== undefined) {
+                            var rowValue = String(rowData[colIndices[fieldName]]).trim().toUpperCase();
+                            
+                            // Trocado de indexOf para !== para garantir igualdade exata e evitar falsos positivos
+                            if (rowValue !== initialValue) {
+                                addRow = false;
+                                break; 
+                            }
+                        }
+                    }
+                }
+
+                if (addRow) {
+                    dataset.addRow(rowData);
+                }
             }
         }
 

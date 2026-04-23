@@ -75,6 +75,10 @@ function createDataset(fields, constraints, sortFields) {
         var linhas = textoJS.split(/\r?\n/);
         var isFirstLine = true;
         var colCount = 0;
+        
+        // Variáveis para guardar as posições das colunas que queremos alterar
+        var idxProvDescBase = -1;
+        var idxValHorDiaRef = -1;
 
         for (var i = 0; i < linhas.length; i++) {
             var line = String(linhas[i]).trim();
@@ -88,7 +92,16 @@ function createDataset(fields, constraints, sortFields) {
                 // Cria as colunas baseadas no cabeçalho (CODIGO, DESCRICAO, PROVDESCBASE, VALHORDIAREF)
                 colCount = columns.length;
                 for (var c = 0; c < colCount; c++) {
-                    dataset.addColumn(String(columns[c]).replace(/^"|"$/g, '').trim());
+                    var colName = String(columns[c]).replace(/^"|"$/g, '').trim();
+                    dataset.addColumn(colName);
+                    
+                    // Identifica o índice (posição) das colunas que precisam de tratamento
+                    var colNameUpper = colName.toUpperCase();
+                    if (colNameUpper === "PROVDESCBASE") {
+                        idxProvDescBase = c;
+                    } else if (colNameUpper === "VALHORDIAREF") {
+                        idxValHorDiaRef = c;
+                    }
                 }
                 isFirstLine = false;
             } else {
@@ -96,6 +109,31 @@ function createDataset(fields, constraints, sortFields) {
                 var rowData = new Array();
                 for (var c = 0; c < colCount; c++) {
                     var val = (c < columns.length && columns[c] != null) ? String(columns[c]).replace(/^"|"$/g, '').trim() : "";
+                    
+                    // Tratamento para a coluna PROVDESCBASE
+                    if (c === idxProvDescBase && val !== "") {
+                        var valUpper = val.toUpperCase();
+                        if (valUpper === "P") {
+                            val = "PROVENTOS";
+                        } else if (valUpper === "D") {
+                            val = "DESCONTO";
+                        } else if (valUpper === "B") {
+                            val = "B"; // Deixando o B intacto como solicitado
+                        }
+                    }
+                    
+                    // Tratamento para a coluna VALHORDIAREF
+                    if (c === idxValHorDiaRef && val !== "") {
+                        var valUpper = val.toUpperCase();
+                        if (valUpper === "H") {
+                            val = "HORA";
+                        } else if (valUpper === "D") {
+                            val = "DIA";
+                        } else if (valUpper === "V") {
+                            val = "VALOR";
+                        }
+                    }
+
                     rowData.push(val);
                 }
                 dataset.addRow(rowData);

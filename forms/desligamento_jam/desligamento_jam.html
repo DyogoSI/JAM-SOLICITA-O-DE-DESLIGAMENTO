@@ -6,28 +6,222 @@
     
     <link rel="icon" href="caminho_do_seu_favicon.ico" type="image/x-icon">
     
-    <link type="text/css" href="/portal/resources/style-guide/css/fluig-style-guide.min.css" rel="stylesheet" />
+    <script type="text/javascript" src="/portal/resources/js/jquery/jquery.js"></script>
+    <script type="text/javascript" src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="/portal/resources/style-guide/js/fluig-style-guide.min.js" charset="utf-8"></script>
+    <script type="text/javascript" src="/webdesk/vcXMLRPC.js"></script>
     
     <style>
-        body, html, .fluig-style-guide { background: linear-gradient(135deg, #e6eef5 0%, #d5dfe8 100%) !important; min-height: 100vh; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
-        .fluig-style-guide form { padding: 40px 20px; max-width: 98%; margin: 0 auto; }
-        .fluig-style-guide .page-header { background-color: #ffffff !important; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06) !important; border-bottom: none !important; border-top: 6px solid #2C75B9 !important; text-align: center; margin-bottom: 35px; }
-        .fluig-style-guide .page-header h2 { font-weight: 800 !important; color: #F29620 !important; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; }
-        .fluig-style-guide .panel { border: none !important; border-radius: 12px !important; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important; margin-bottom: 30px; background-color: #ffffff; overflow: hidden; }
-        .fluig-style-guide .panel-heading { background-color: #2C75B9 !important; border-bottom: none; padding: 18px 25px; }
-        .fluig-style-guide #divAnalise .panel-heading { background-color: #F29620 !important; }
-        .fluig-style-guide #divReabertura .panel-heading { background-color: #1e5283 !important; }
-        .fluig-style-guide .panel-title { font-size: 17px !important; font-weight: 700 !important; color: #ffffff !important; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; }
-        .fluig-style-guide .panel-title .fluigicon { margin-right: 10px; font-size: 20px; color: #ffffff !important; }
-        .fluig-style-guide .panel-body { padding: 30px 25px; }
-        .fluig-style-guide .form-control { border-radius: 8px !important; border: 1.5px solid #d1d8e0 !important; box-shadow: none !important; padding: 10px 15px !important; height: auto; color: #444 !important; transition: all 0.3s ease; }
-        .fluig-style-guide .form-control:focus { border-color: #F29620 !important; box-shadow: 0 0 0 4px rgba(242, 150, 32, 0.15) !important; }
-        .fluig-style-guide .form-control[readonly], .fluig-style-guide .form-control[disabled] { background-color: #f4f6f9 !important; color: #7a828a !important; border-color: #e2e7ec !important; cursor: not-allowed; font-weight: 500; }
-        .fluig-style-guide label { font-weight: 700 !important; color: #2C75B9 !important; margin-bottom: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+        /* =========================================
+           RESET E BACKGROUND
+        ========================================= */
+        * { box-sizing: border-box; }
+        body, html { 
+            background: linear-gradient(135deg, #e6eef5 0%, #d5dfe8 100%); 
+            min-height: 100vh; 
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif; 
+            margin: 0; padding: 0; 
+        }
+        form { padding: 40px 20px; max-width: 98%; margin: 0 auto; }
+
+        /* =========================================
+           SISTEMA DE GRID CUSTOMIZADO (FLEXBOX)
+        ========================================= */
+        .container-fluid { width: 100%; }
+        .row { display: flex; flex-wrap: wrap; margin-right: -15px; margin-left: -15px; }
+        .col-md-3 { flex: 0 0 25%; max-width: 25%; padding: 0 15px; }
+        .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; }
+        .col-md-6 { flex: 0 0 50%; max-width: 50%; padding: 0 15px; }
+        .form-group { margin-bottom: 15px; width: 100%; }
+        
+        @media (max-width: 768px) {
+            .col-md-3, .col-md-4, .col-md-6 { flex: 0 0 100%; max-width: 100%; }
+        }
+
+        /* =========================================
+           CABEÇALHO DA PÁGINA
+        ========================================= */
+        .page-header { 
+            background-color: #ffffff; padding: 25px; border-radius: 12px; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06); 
+            border-top: 6px solid #2C75B9; text-align: center; margin-bottom: 35px; 
+        }
+        .page-header h2 { font-weight: 800; color: #F29620; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; font-size: 24px; }
+
+        /* =========================================
+           ESTILO DOS PAINÉIS (PANELS) E SEUS ÍCONES
+        ========================================= */
+        .panel { border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); margin-bottom: 30px; background-color: #ffffff; overflow: hidden; display: block; width: 100%; border: none; }
+        .panel-heading { padding: 18px 25px; background-color: #2C75B9; color: white; }
+        #divAnalise .panel-heading { background-color: #F29620; }
+        #divReabertura .panel-heading { background-color: #1e5283; }
+        .panel-title { font-size: 17px; font-weight: 700; color: #ffffff; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        .panel-body { padding: 30px 25px; }
+        
+        /* RESTAURAÇÃO DOS ÍCONES APENAS NOS TÍTULOS DOS PAINÉIS */
+        .panel-title .fluigicon { 
+            margin-right: 10px; 
+            width: 18px; 
+            height: 18px; 
+            filter: brightness(0) invert(1); /* Deixa o ícone branco */
+            display: inline-block; 
+            background-size: contain; 
+            background-repeat: no-repeat; 
+            background-position: center; 
+        }
+        .panel-title .fluigicon::before { content: none !important; } /* Oculta a fonte nativa para não bugar o SVG */
+        
+        .fluigicon-user-config { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h274.9c-2.4-6.8-3.4-14-2.6-21.3l6.8-60.9 1.2-11.1 7.9-7.9 77.3-77.3c-24.5-27.7-60-45.5-99.9-45.5zm45.3 145.3l-6.8 61c-1.1 10.2 7.5 18.8 17.6 17.6l60.9-6.8 137.9-137.9-71.7-71.7-137.9 137.8zM633 268.9L595.1 231c-9.3-9.3-24.5-9.3-33.8 0l-37.8 37.8-4.1 4.1 71.8 71.7 41.8-41.8c9.3-9.4 9.3-24.5 0-33.9z"/></svg>'); }
+        .fluigicon-user { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"/></svg>'); }
+        .fluigicon-file-doc { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M224 136V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm160-14.1v6.1H256V0h6.1c6.4 0 12.5 2.5 17 7l97.9 98c4.5 4.5 7 10.6 7 16.9z"/></svg>'); }
+        .fluigicon-form { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M104 96H56c-13.3 0-24 10.7-24 24v336c0 13.3 10.7 24 24 24h400c13.3 0 24-10.7 24-24V120c0-13.3-10.7-24-24-24h-48V16c0-8.8-7.2-16-16-16h-64c-8.8 0-16 7.2-16 16v80H216V16c0-8.8-7.2-16-16-16h-64c-8.8 0-16 7.2-16 16v80zM24 496c-13.2 0-24-10.8-24-24V120c0-13.2 10.8-24 24-24h48v32c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32v-32h160v32c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32v-32h48c13.2 0 24 10.8 24 24v352c0 13.2-10.8 24-24 24H24zM160 264V240c0-13.3-10.7-24-24-24H88c-13.3 0-24 10.7-24 24v24c0 13.3 10.7 24 24 24h48c13.3 0 24-10.7 24-24zm0 128v-24c0-13.3-10.7-24-24-24H88c-13.3 0-24 10.7-24 24v24c0 13.3 10.7 24 24 24h48c13.3 0 24-10.7 24-24zm288-128v-24c0-13.3-10.7-24-24-24H200c-13.3 0-24 10.7-24 24v24c0 13.3 10.7 24 24 24h224c13.3 0 24-10.7 24-24zm0 128v-24c0-13.3-10.7-24-24-24H200c-13.3 0-24 10.7-24 24v24c0 13.3 10.7 24 24 24h224c13.3 0 24-10.7 24-24z"/></svg>'); }
+        .fluigicon-money { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M384 192V128H192v64H384zM576 80c0-26.5-21.5-48-48-48H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80zM128 128h320v192H128V128zm320 256H128v-32h320v32zm-32-128H160v-64h256v64z"/></svg>'); }
+        .fluigicon-checked { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg>'); }
+
+        /* =========================================
+           FORMULÁRIOS, INPUTS E LABELS
+        ========================================= */
+        label { font-weight: 700; color: #2C75B9; margin-bottom: 5px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
+        
+        .form-control { 
+            border-radius: 6px !important; 
+            border: 1px solid #c0c6cc !important; 
+            padding: 6px 12px !important;
+            height: 36px !important; 
+            line-height: 1.42857143 !important;
+            font-size: 13px !important; 
+            color: #444 !important; 
+            transition: all 0.3s ease; 
+            display: block; 
+            width: 100%; 
+            background-color: #fff; 
+            box-sizing: border-box; 
+            font-family: inherit;
+        }
+        
+        .form-control::-webkit-input-placeholder { line-height: normal !important; vertical-align: middle; }
+        .form-control::-moz-placeholder { line-height: normal !important; vertical-align: middle; }
+        .form-control:-ms-input-placeholder { line-height: normal !important; vertical-align: middle; }
+        .form-control::placeholder { line-height: normal !important; vertical-align: middle; }
+
+        select.form-control { appearance: auto; }
+        .form-control:focus { border-color: #F29620; box-shadow: 0 0 0 3px rgba(242, 150, 32, 0.15); outline: none; }
+        .form-control[readonly], .form-control[disabled] { background-color: #f4f6f9 !important; color: #7a828a !important; border-color: #e2e7ec !important; cursor: not-allowed; font-weight: 500; }
+
+        /* =========================================
+           CHECKBOX & TABELA
+        ========================================= */
+        .checkbox { margin-top: 5px; margin-bottom: 5px; display: flex; align-items: center; }
+        .checkbox input[type="checkbox"] { width: 15px; height: 15px; margin: 0; cursor: pointer; }
+        .checkbox label { font-size: 13px; text-transform: none; color: #333; font-weight: 500; padding-left: 10px; margin: 0; cursor: pointer; display: flex; align-items: center; }
+        
+        .table, table[tablename] { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .table > thead > tr > th, table[tablename] > thead > tr > th { background-color: #f4f6f9; color: #2C75B9; font-weight: 700; text-transform: uppercase; font-size: 12.5px; text-align: left; padding: 6px 10px; border-bottom: 2px solid #e2e7ec; }
+        .table > tbody > tr > td, table[tablename] > tbody > tr > td { padding: 6px 10px; vertical-align: middle; border-bottom: 1px solid #e2e7ec; font-size: 12.5px; }
+        .table-striped > tbody > tr:nth-of-type(odd) { background-color: #fafbfc; }
+
+        /* =========================================
+           LUPA DO ZOOM: CENTRALIZADA E ISOLADA
+        ========================================= */
+        .input-group { 
+            display: flex !important; 
+            width: 100% !important; 
+            align-items: stretch !important; 
+            height: 36px !important; 
+        }
+        
+        .input-group .form-control { 
+            border-top-right-radius: 0 !important; 
+            border-bottom-right-radius: 0 !important; 
+            flex: 1 !important; 
+            margin: 0 !important; 
+            z-index: 1; 
+            height: 36px !important; 
+        }
+        
+        /* Mata o ícone nativo do Fluig SOMENTE DENTRO do botão do zoom */
+        .input-group-addon .fluigicon {
+            display: none !important;
+        }
+
+        /* Configura o botão do zoom e aplica a lupa perfeitamente no centro */
+        .input-group-addon { 
+            background-color: #f4f6f9 !important; 
+            border: 1px solid #c0c6cc !important; 
+            border-left: none !important; 
+            border-radius: 0 6px 6px 0 !important; 
+            width: 40px !important; 
+            height: 36px !important; 
+            cursor: pointer; 
+            box-sizing: border-box !important; 
+            padding: 0 !important; 
+            margin: 0 !important; 
+            
+            /* Lupa em SVG injetada direto no CSS (Exclusivo do Zoom) */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="16" height="16"><path fill="%232C75B9" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>') !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 16px !important;
+        }
+        
+        /* Centralização para componentes Select2 nativos do Fluig */
+        .select2-container .select2-selection--single { 
+            height: 36px !important; 
+            border-radius: 6px !important; 
+            border: 1px solid #c0c6cc !important; 
+            padding: 6px 12px !important; 
+            display: flex !important;
+            align-items: center !important;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__rendered { 
+            line-height: normal !important;
+            padding: 0 !important; 
+            font-size: 13px !important; 
+            color: #444 !important; 
+            width: 100%;
+        }
+        .select2-container--default .select2-selection--single .select2-selection__arrow { 
+            height: 34px !important; 
+            top: 1px !important; 
+        }
+
+        .select2-search__field {
+            height: 34px !important;
+            line-height: 34px !important;
+            padding: 0 10px !important;
+            box-sizing: border-box !important;
+        }
+
+        .select2-search__field::placeholder {
+            line-height: normal !important;
+            vertical-align: middle;
+        }
+        
+        /* Modal do Zoom Pop-up */
+        .modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1050; display: none; background: rgba(0,0,0,0.5); overflow-y: auto; }
+        .modal.in { display: block !important; }
+        .modal-dialog { position: relative; width: 600px; margin: 50px auto; background: #fff; border-radius: 12px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); font-family: 'Segoe UI', sans-serif; }
+        .modal-header { padding: 15px; border-bottom: 1px solid #e5e5e5; display:flex; justify-content: space-between; align-items: center; background-color: #2C75B9; color: white; border-radius: 12px 12px 0 0; }
+        .modal-title { margin: 0; font-size: 16px; font-weight: bold; }
+        .modal-body { position: relative; padding: 15px; max-height: 500px; overflow-y: auto; }
+        .modal-footer { padding: 15px; text-align: right; border-top: 1px solid #e5e5e5; }
+        .close { background: transparent; border: none; font-size: 24px; font-weight: bold; color: white; cursor: pointer; opacity: 0.8; }
+        .close:hover { opacity: 1; }
+        .btn-primary { background-color: #F29620; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-primary:hover { background-color: #d1811c; }
+        
+        /* Tabela dentro do Modal do Zoom */
+        .modal-body .table { width: 100%; border-collapse: collapse; }
+        .modal-body .table th { font-size: 12px; color: #2C75B9; padding: 8px; border-bottom: 2px solid #ddd; }
+        .modal-body .table td { padding: 8px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 12.5px; color: #444; }
+        .modal-body .table > tbody > tr:hover { background-color: #f4f6f9; }
+        
+        @media (max-width: 768px) {
+            .modal-dialog { width: 95%; margin: 10px auto; }
+        }
     </style>
 </head>
 <body>
-<div class="fluig-style-guide">
     <form name="form" role="form">
         <div class="container-fluid">
             
@@ -70,9 +264,12 @@
                                        'displayKey':'NOME',
                                        'datasetId':'ds_empresaFilial',
                                        'maximumSelectionLength':'1',
-                                       'placeholder':'Pesquise a empresa/filial...',
+                                       'placeholder':'Pesquise a coligada...',
                                        'fields':[
-                                           {'field':'NOME', 'label':'Nome da Empresa', 'standard':'true','search':'true'}
+                                           {'field':'COLIGADA', 'label':'Coligada'},
+                                           {'field':'NOME', 'label':'Nome da Empresa', 'standard':'true','search':'true'},
+                                           {'field':'CODFILIAL', 'label':'Filial'},
+                                           {'field':'NOMEFANTASIAFILIAL', 'label':'Nome Filial', 'search':'true'}
                                        ]
                                    }" class="form-control" />
                         </div>
@@ -80,13 +277,17 @@
                             <label for="dptoObraColab">Dpto/Obra</label>
                             <input type="zoom" id="dptoObraColab" name="dptoObraColab"
                                    data-zoom="{
-                                       'displayKey':'NOME',
+                                       'displayKey':'DESCRICAO',
                                        'datasetId':'ds_dptoObra',
                                        'maximumSelectionLength':'1',
                                        'placeholder':'Pesquise o dpto/obra...',
                                        'fields':[
                                            {'field':'CODIGO', 'label':'Código'},
-                                           {'field':'NOME', 'label':'Nome do Dpto/Obra', 'standard':'true'}
+                                           {'field':'DESCRICAO', 'label':'Descrição do Dpto/Obra', 'standard':'true', 'search':'true'},
+                                           {'field':'CODFILIAL', 'visible':'false'},
+                                           {'field':'CODCOLIGADA', 'visible':'false'},
+                                           {'field':'ESTADO', 'visible':'false'},
+                                           {'field':'CIDADE', 'visible':'false'}
                                        ]
                                    }" class="form-control" />
                         </div>
@@ -99,8 +300,16 @@
                                        'maximumSelectionLength':'1',
                                        'placeholder':'Pesquise o colaborador...',
                                        'fields':[
-                                           {'field':'MATRICULA', 'label':'Matrícula'},
-                                           {'field':'NOME', 'label':'Nome', 'standard':'true'}
+                                           {'field':'CHAPA', 'label':'Matrícula'},
+                                           {'field':'NOME', 'label':'Nome', 'standard':'true', 'search':'true'},
+                                           {'field':'CARGO', 'visible':'false'},
+                                           {'field':'DATAADMISSAO', 'visible':'false'},
+                                           {'field':'TIPOFUNCIONARIO', 'visible':'false'},
+                                           {'field':'SITUACAO', 'visible':'false'},
+                                           {'field':'CODCOLIGADA', 'visible':'false'},
+                                           {'field':'CODFILIAL', 'visible':'false'},
+                                           {'field':'CODSECAO', 'visible':'false'},
+                                           {'field':'COLUMN1', 'visible':'false'}
                                        ]
                                    }" class="form-control" />
                         </div>
@@ -109,7 +318,7 @@
                     <div class="row">
                         <div class="col-md-3 form-group">
                             <label for="dataAdmissao">Data da Admissão</label>
-                            <input type="date" class="form-control" name="dataAdmissao" id="dataAdmissao" readonly>
+                            <input type="text" class="form-control" name="dataAdmissao" id="dataAdmissao" readonly>
                         </div>
                         <div class="col-md-3 form-group">
                             <label for="cargo">Cargo</label>
@@ -134,7 +343,7 @@
                             <input type="text" class="form-control" name="tipoFuncionario" id="tipoFuncionario" readonly>
                         </div>
                         <div class="col-md-4 form-group">
-                            <label for="codSituacao">Código Situação</label>
+                            <label for="codSituacao">Situação</label>
                             <input type="text" class="form-control" name="codSituacao" id="codSituacao" readonly>
                         </div>
                     </div>
@@ -162,7 +371,17 @@
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="motivoDesligamento">Motivo de Desligamento</label>
-                            <input type="text" class="form-control" name="motivoDesligamento" id="motivoDesligamento">
+                            <input type="zoom" id="motivoDesligamento" name="motivoDesligamento"
+                                   data-zoom="{
+                                       'displayKey':'DESCRICAO',
+                                       'datasetId':'ds_motivoDesligamento',
+                                       'maximumSelectionLength':'1',
+                                       'placeholder':'Pesquise o motivo...',
+                                       'fields':[
+                                           {'field':'CODCLIENTE', 'visible':'false'},
+                                           {'field':'DESCRICAO', 'label':'Motivo', 'standard':'true', 'search':'true'}
+                                       ]
+                                   }" class="form-control" />
                         </div>
                     </div>
                     <div class="row">
@@ -226,6 +445,7 @@
                                 <th>Código Evento</th>
                                 <th>Descrição Evento</th>
                                 <th>Desconto/Provento</th>
+                                <th>Tipo Evento</th>
                                 <th>Valor</th>
                             </tr>
                         </thead>
@@ -238,20 +458,26 @@
                                     <input type="zoom" class="form-control" name="descEvento" id="descEvento"
                                            data-zoom="{
                                                'displayKey':'DESCRICAO',
-                                               'datasetId':'ds_eventos_rescisao',
+                                               'datasetId':'ds_eventosRecisoes',
                                                'maximumSelectionLength':'1',
                                                'placeholder':'Pesquise o evento...',
                                                'fields':[
-                                                   {'field':'CODIGO', 'label':'Código'},
-                                                   {'field':'DESCRICAO', 'label':'Descrição', 'standard':'true'},
-                                                   {'field':'TIPO', 'label':'Tipo (Provento/Desconto)'}
+                                                   {'field':'DESCRICAO', 'label':'Descrição', 'standard':'true', 'search':'true'},
+                                                   {'field':'CODIGO', 'visible':'false'},
+                                                   {'field':'PROVDESCBASE', 'visible':'false'},
+                                                   {'field':'VALHORDIAREF', 'visible':'false'}
                                                ]
                                            }">
                                 </td>
                                 <td>
                                     <input type="text" class="form-control" name="tipoEvento" id="tipoEvento" readonly>
                                 </td>
-                                <td><input type="number" class="form-control" name="valorEvento" id="valorEvento" step="0.01"></td>
+                                <td>
+                                    <input type="text" class="form-control" name="valorEvento" id="valorEvento" readonly>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" name="valor" id="valor">
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -277,65 +503,197 @@
                             </select>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label for="cpParecercol2">Parecer do RH / Justificativa</label>
+                            <textarea name="cpParecercol2" id="cpParecercol2" class="form-control" rows="3" placeholder="Insira a justificativa em caso de devolução..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-primary" id="divReabertura">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fluigicon fluigicon-checked fluigicon-sm"></i> Ação do Solicitante</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12 form-group">
+                            <label for="cpReaberturaChamado">Ação *</label>
+                            <select name="cpReaberturaChamado" id="cpReaberturaChamado" class="form-control">
+                                <option value="">Selecione...</option>
+                                <option value="2">Finalizar (Aceitar Resposta)</option>
+                                <option value="1">Reencaminhar (Devolver para o RH)</option>
+                                <option value="3">Cancelar Solicitação</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
 
         </div>
     </form>
-</div>
-
-<script type="text/javascript" src="/portal/resources/js/jquery/jquery.js"></script>
-<script type="text/javascript" src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
-<script type="text/javascript" src="/portal/resources/style-guide/js/fluig-style-guide.min.js" charset="utf-8"></script>
 
 <script type="text/javascript">
-    function setSelectedZoomItem(selectedItem) {
+    $(document).ready(function() {
+        setTimeout(function() {
+            if(window["dptoObraColab"]) window["dptoObraColab"].disable(true);
+            if(window["nomeColaborador"]) window["nomeColaborador"].disable(true); 
+        }, 500);
+    });
+    
+    // ========================================================
+    // APLICAÇÃO DE MÁSCARA DINÂMICA NO CAMPO "VALOR"
+    // ========================================================
+    $(document).on('input', 'input[name^="valor___"]', function(e) {
+        var index = this.name.split('___')[1];
         
-        // Lógica para o Colaborador
+        var tipo = $("#valorEvento___" + index).val();
+        if(!tipo) return; 
+        
+        tipo = tipo.toUpperCase();
+        
+        var v = this.value.replace(/\D/g, '');
+        if (v === '') {
+            this.value = '';
+            return;
+        }
+
+        if (tipo === 'HORA') {
+            if (v.length > 5) v = v.substring(0, 5); 
+            if (v.length > 2) {
+                v = v.replace(/(\d)(\d{2})$/, "$1:$2");
+            }
+            this.value = v;
+        } 
+        else if (tipo === 'VALOR' || tipo === 'MONETARIO') {
+            v = (parseInt(v, 10) / 100).toFixed(2).replace('.', ',');
+            v = v.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+            this.value = 'R$ ' + v;
+        }
+        else { 
+            v = (parseInt(v, 10) / 100).toFixed(2).replace('.', ',');
+            v = v.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+            this.value = v;
+        }
+    });
+
+    function setSelectedZoomItem(selectedItem) {
+        if (selectedItem.inputId == "empresaColab") {
+            window["dptoObraColab"].disable(false); 
+            var filter = "CODCOLIGADA," + selectedItem.COLIGADA;
+            if (selectedItem.CODFILIAL) {
+                filter += ",CODFILIAL," + selectedItem.CODFILIAL;
+            }
+            reloadZoomFilterValues("dptoObraColab", filter);
+        }
+
+        if (selectedItem.inputId == "dptoObraColab") {
+            window["nomeColaborador"].disable(false); 
+            reloadZoomFilterValues("nomeColaborador", "CODSECAO," + selectedItem.CODIGO);
+        }
+
         if (selectedItem.inputId == "nomeColaborador") {
-            $("#matricula").val(selectedItem.MATRICULA);
-            $("#cargo").val(selectedItem.CARGO);
-            $("#dataAdmissao").val(selectedItem.DATA_ADMISSAO);
-            $("#estabilidade").val(selectedItem.ESTABILIDADE);
-            $("#gestor").val(selectedItem.GESTOR);
-            $("#tipoFuncionario").val(selectedItem.TIPO_FUNCIONARIO);
-            $("#codSituacao").val(selectedItem.COD_SITUACAO);
+            $("#matricula").val(selectedItem.CHAPA || "");
+            $("#cargo").val(selectedItem.CARGO || "");
+            $("#dataAdmissao").val(selectedItem.DATAADMISSAO || "");
+            $("#tipoFuncionario").val(selectedItem.TIPOFUNCIONARIO || "");
+            $("#codSituacao").val(selectedItem.SITUACAO || "");
+            $("#estabilidade").val(selectedItem.COLUMN1 || "");
             
-            // Tratamento dinâmico para os Zooms dependentes via API nativa
-            if(window["empresaColab"] && selectedItem.EMPRESA_FILIAL) {
-                window["empresaColab"].setValue(selectedItem.EMPRESA_FILIAL);
-            }
-            if(window["dptoObraColab"] && selectedItem.DPTO_OBRA) {
-                window["dptoObraColab"].setValue(selectedItem.DPTO_OBRA);
-            }
+            $("#gestor").val("Buscando gestor..."); 
+            
+            setTimeout(function() {
+                try {
+                    var constraints = [];
+                    var codSecao = Array.isArray(selectedItem.CODSECAO) ? selectedItem.CODSECAO[0] : selectedItem.CODSECAO;
+                    var codColigada = Array.isArray(selectedItem.CODCOLIGADA) ? selectedItem.CODCOLIGADA[0] : selectedItem.CODCOLIGADA;
+                    
+                    if (codSecao) {
+                        constraints.push(DatasetFactory.createConstraint("CODSECAO", String(codSecao), String(codSecao), ConstraintType.MUST));
+                    }
+                    if (codColigada) {
+                        constraints.push(DatasetFactory.createConstraint("CODCOLIGADA", String(codColigada), String(codColigada), ConstraintType.MUST));
+                    }
+
+                    if (constraints.length > 0) {
+                        var dsGestor = DatasetFactory.getDataset("ds_gestoresColaboradoresSecao", null, constraints, null);
+                        
+                        if (dsGestor != null && dsGestor.values != null && dsGestor.values.length > 0) {
+                            var row = dsGestor.values[0];
+                            
+                            if (row.ERRO) {
+                                console.log("Erro interno no Dataset ds_gestoresColaboradoresSecao: " + row.ERRO);
+                                $("#gestor").val("Erro ao ler integração");
+                                return;
+                            }
+
+                            var codGestor = row.CHAPASUBST || "";
+                            var nomeGestor = row.NOME1 || "";
+                            
+                            if (codGestor && nomeGestor) {
+                                $("#gestor").val(codGestor + " - " + nomeGestor);
+                            } else if (nomeGestor) {
+                                $("#gestor").val(nomeGestor);
+                            } else if (codGestor) {
+                                $("#gestor").val(codGestor);
+                            } else {
+                                $("#gestor").val("Gestor cadastrado, mas sem nome");
+                            }
+                        } else {
+                            $("#gestor").val("Nenhum gestor encontrado na tabela");
+                        }
+                    } else {
+                        $("#gestor").val("Colaborador sem Seção/Coligada");
+                    }
+                } catch(e) {
+                    console.error("Erro na busca do gestor: ", e);
+                    $("#gestor").val("Falha na execução");
+                }
+            }, 150);
         }
         
-        // Lógica para a tabela Pai x Filho de Proventos/Descontos
         if (selectedItem.inputId && selectedItem.inputId.indexOf("descEvento") > -1) {
             var index = selectedItem.inputId.split("___")[1];
+            var tipoEvento = selectedItem.VALHORDIAREF ? selectedItem.VALHORDIAREF.toUpperCase() : "";
+            
             $("#codEvento___" + index).val(selectedItem.CODIGO);
-            $("#tipoEvento___" + index).val(selectedItem.TIPO);
+            $("#tipoEvento___" + index).val(selectedItem.PROVDESCBASE);
+            $("#valorEvento___" + index).val(tipoEvento);
+            
+            var campoValor = $("#valor___" + index);
+            campoValor.val(""); 
+            if (tipoEvento === "HORA") {
+                campoValor.attr("placeholder", "00:00");
+            } else if (tipoEvento === "VALOR" || tipoEvento === "MONETARIO") {
+                campoValor.attr("placeholder", "R$ 0,00");
+            } else {
+                campoValor.attr("placeholder", "0,00");
+            }
         }
     }
 
     function removedZoomItem(removedItem) {
-        
+        if (removedItem.inputId == "empresaColab") {
+            reloadZoomFilterValues("dptoObraColab", "");
+            if(window["dptoObraColab"]) { window["dptoObraColab"].clear(); window["dptoObraColab"].disable(true); }
+            reloadZoomFilterValues("nomeColaborador", "");
+            if(window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
+        }
+
+        if (removedItem.inputId == "dptoObraColab") {
+            reloadZoomFilterValues("nomeColaborador", "");
+            if(window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
+        }
+
         if (removedItem.inputId == "nomeColaborador") {
             $("#matricula, #cargo, #dataAdmissao, #estabilidade, #gestor, #tipoFuncionario, #codSituacao").val("");
-            
-            // Limpa os campos Zoom dependentes
-            if(window["empresaColab"]) {
-                window["empresaColab"].clear();
-            }
-            if(window["dptoObraColab"]) {
-                window["dptoObraColab"].clear();
-            }
         }
         
         if (removedItem.inputId && removedItem.inputId.indexOf("descEvento") > -1) {
             var index = removedItem.inputId.split("___")[1];
-            $("#codEvento___" + index).val("");
-            $("#tipoEvento___" + index).val("");
+            $("#codEvento___" + index + ", #tipoEvento___" + index + ", #valorEvento___" + index).val("").attr("readonly", true);
+            $("#valor___" + index).val("").removeAttr("placeholder"); 
         }
     }
 </script>

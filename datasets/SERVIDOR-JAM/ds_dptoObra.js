@@ -67,38 +67,77 @@ function createDataset(fields, constraints, sortFields) {
         }
 
         // --- 6. Converter o conteúdo para Texto ---
-        // ISO-8859-1 para corrigir as palavras como "Orçamento"
         var textoJava = new java.lang.String(byteContent, "ISO-8859-1"); 
         var textoJS = String(textoJava);
         
-        // --- 7. Processar o CSV ---
+        // --- 7. Processar o CSV e APLICAR OS FILTROS ---
         var linhas = textoJS.split(/\r?\n/);
         var isFirstLine = true;
         var colCount = 0;
+        var colIndices = {}; // Armazena a posição de cada coluna para usarmos no filtro
 
         for (var i = 0; i < linhas.length; i++) {
             var line = String(linhas[i]).trim();
             
-            // Ignora linhas em branco (como a última linha vazia comum em exportações do RM)
+            // Ignora linhas em branco
             if (line === "") continue;
 
             var columns = line.split(";");
 
             if (isFirstLine) {
-                // Cria as colunas baseadas no cabeçalho (CODCOLIGADA, CODFILIAL, CODIGO, etc.)
                 colCount = columns.length;
                 for (var c = 0; c < colCount; c++) {
-                    dataset.addColumn(String(columns[c]).replace(/^"|"$/g, '').trim());
+                    var colName = String(columns[c]).replace(/^"|"$/g, '').trim().toUpperCase();
+                    dataset.addColumn(colName);
+                    colIndices[colName] = c;
                 }
                 isFirstLine = false;
             } else {
-                // Preenche as linhas de dados dos Departamentos/Obras
                 var rowData = new Array();
                 for (var c = 0; c < colCount; c++) {
                     var val = (c < columns.length && columns[c] != null) ? String(columns[c]).replace(/^"|"$/g, '').trim() : "";
                     rowData.push(val);
                 }
-                dataset.addRow(rowData);
+
+                // ========================================================
+                // LÓGICA DE FILTRO (CONSTRAINTS) - OBRIGATÓRIO PARA O ZOOM
+                // ========================================================
+                var addRow = true;
+                
+                if (constraints != null && constraints.length > 0) {
+                    for (var x = 0; x < constraints.length; x++) {
+                        var fieldName = String(constraints[x].fieldName).toUpperCase();
+                        var initialValue = String(constraints[x].initialValue).trim();
+                        var constraintType = constraints[x].constraintType;
+                        
+                        // Ignora limites internos de banco SQL
+                        if (fieldName === "SQLLIMIT") continue;
+                        
+                        // Se existir a coluna filtrada no CSV (ex: CODCOLIGADA)
+                        if (colIndices[fieldName] !== undefined) {
+                            var rowValue = String(rowData[colIndices[fieldName]]).trim();
+                            
+                            // Se for constraint do tipo MUST (Filtro Exato do reloadZoomFilterValues)
+                            if (constraintType == ConstraintType.MUST) {
+                                if (rowValue !== initialValue) {
+                                    addRow = false;
+                                    break; // Falhou no filtro, já sai do loop
+                                }
+                            } else {
+                                // Se for do tipo SHOULD (Quando o usuário digita na barra de pesquisa do Zoom)
+                                if (rowValue.toUpperCase().indexOf(initialValue.toUpperCase()) < 0) {
+                                    addRow = false;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Só insere no dataset se passar por todos os filtros
+                if (addRow) {
+                    dataset.addRow(rowData);
+                }
             }
         }
 

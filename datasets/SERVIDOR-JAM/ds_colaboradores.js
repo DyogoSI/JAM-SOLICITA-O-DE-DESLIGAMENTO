@@ -4,9 +4,9 @@ function createDataset(fields, constraints, sortFields) {
     try {
         // --- 1. Parâmetros da Busca ---
         var folderId = 151; // Código da pasta "Integração RM"
-        var fileName = "COLABORADORES.CSV"; // NOVO ARQUIVO ALVO
+        var fileName = "COLABORADORES.CSV"; // ARQUIVO ALVO
         
-        // Credenciais do seu usuário integrador (que tenha permissão na pasta 151)
+        // Credenciais do seu usuário integrador
         var adminUser = "jam-engenharia"; 
         var adminPass = "empresa2jam";
         
@@ -15,7 +15,7 @@ function createDataset(fields, constraints, sortFields) {
         var companyId = null;
         var physicalFile = null;
 
-        // --- 2. Percorrer a pasta 151 buscando o arquivo pelo Nome ---
+        // --- 2. Percorrer a pasta buscando o arquivo pelo Nome ---
         var c1 = DatasetFactory.createConstraint("parentDocumentId", folderId, folderId, ConstraintType.MUST);
         var c2 = DatasetFactory.createConstraint("activeVersion", "true", "true", ConstraintType.MUST);
         var c3 = DatasetFactory.createConstraint("deleted", "false", "false", ConstraintType.MUST);
@@ -67,14 +67,14 @@ function createDataset(fields, constraints, sortFields) {
         }
 
         // --- 6. Converter o conteúdo para Texto ---
-        // ISO-8859-1 garante que os acentos do RM não fiquem com ""
         var textoJava = new java.lang.String(byteContent, "ISO-8859-1"); 
         var textoJS = String(textoJava);
         
-        // --- 7. Processar o CSV ---
+        // --- 7. Processar o CSV e APLICAR OS FILTROS ---
         var linhas = textoJS.split(/\r?\n/);
         var isFirstLine = true;
         var colCount = 0;
+        var colIndices = {}; // Guarda as posições das colunas
 
         for (var i = 0; i < linhas.length; i++) {
             var line = String(linhas[i]).trim();
@@ -85,20 +85,58 @@ function createDataset(fields, constraints, sortFields) {
             var columns = line.split(";");
 
             if (isFirstLine) {
-                // Cria as colunas baseadas na primeira linha
                 colCount = columns.length;
                 for (var c = 0; c < colCount; c++) {
-                    dataset.addColumn(String(columns[c]).replace(/^"|"$/g, '').trim());
+                    var colName = String(columns[c]).replace(/^"|"$/g, '').trim().toUpperCase();
+                    dataset.addColumn(colName);
+                    colIndices[colName] = c;
                 }
                 isFirstLine = false;
             } else {
-                // Preenche as linhas de dados dos colaboradores
                 var rowData = new Array();
                 for (var c = 0; c < colCount; c++) {
                     var val = (c < columns.length && columns[c] != null) ? String(columns[c]).replace(/^"|"$/g, '').trim() : "";
                     rowData.push(val);
                 }
-                dataset.addRow(rowData);
+
+                // ========================================================
+                // LÓGICA DE FILTRO (CONSTRAINTS) - OBRIGATÓRIO PARA O ZOOM
+                // ========================================================
+                var addRow = true;
+                
+                if (constraints != null && constraints.length > 0) {
+                    for (var x = 0; x < constraints.length; x++) {
+                        var fieldName = String(constraints[x].fieldName).toUpperCase();
+                        var initialValue = String(constraints[x].initialValue).trim();
+                        var constraintType = constraints[x].constraintType;
+                        
+                        // Ignora limites internos de banco SQL
+                        if (fieldName === "SQLLIMIT") continue;
+                        
+                        // Se existir a coluna filtrada no CSV (ex: CODSECAO)
+                        if (colIndices[fieldName] !== undefined) {
+                            var rowValue = String(rowData[colIndices[fieldName]]).trim();
+                            
+                            // Filtro exato (via Javascript da tela)
+                            if (constraintType == ConstraintType.MUST) {
+                                if (rowValue !== initialValue) {
+                                    addRow = false;
+                                    break; 
+                                }
+                            } else {
+                                // Filtro de digitação (via pesquisa do usuário)
+                                if (rowValue.toUpperCase().indexOf(initialValue.toUpperCase()) < 0) {
+                                    addRow = false;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (addRow) {
+                    dataset.addRow(rowData);
+                }
             }
         }
 
