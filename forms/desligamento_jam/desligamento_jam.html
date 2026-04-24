@@ -63,13 +63,13 @@
             margin-right: 10px; 
             width: 18px; 
             height: 18px; 
-            filter: brightness(0) invert(1); /* Deixa o ícone branco */
+            filter: brightness(0) invert(1);
             display: inline-block; 
             background-size: contain; 
             background-repeat: no-repeat; 
             background-position: center; 
         }
-        .panel-title .fluigicon::before { content: none !important; } /* Oculta a fonte nativa para não bugar o SVG */
+        .panel-title .fluigicon::before { content: none !important; }
         
         .fluigicon-user-config { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h274.9c-2.4-6.8-3.4-14-2.6-21.3l6.8-60.9 1.2-11.1 7.9-7.9 77.3-77.3c-24.5-27.7-60-45.5-99.9-45.5zm45.3 145.3l-6.8 61c-1.1 10.2 7.5 18.8 17.6 17.6l60.9-6.8 137.9-137.9-71.7-71.7-137.9 137.8zM633 268.9L595.1 231c-9.3-9.3-24.5-9.3-33.8 0l-37.8 37.8-4.1 4.1 71.8 71.7 41.8-41.8c9.3-9.4 9.3-24.5 0-33.9z"/></svg>'); }
         .fluigicon-user { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"/></svg>'); }
@@ -139,12 +139,8 @@
             height: 36px !important; 
         }
         
-        /* Mata o ícone nativo do Fluig SOMENTE DENTRO do botão do zoom */
-        .input-group-addon .fluigicon {
-            display: none !important;
-        }
+        .input-group-addon .fluigicon { display: none !important; }
 
-        /* Configura o botão do zoom e aplica a lupa perfeitamente no centro */
         .input-group-addon { 
             background-color: #f4f6f9 !important; 
             border: 1px solid #c0c6cc !important; 
@@ -156,8 +152,6 @@
             box-sizing: border-box !important; 
             padding: 0 !important; 
             margin: 0 !important; 
-            
-            /* Lupa em SVG injetada direto no CSS (Exclusivo do Zoom) */
             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="16" height="16"><path fill="%232C75B9" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>') !important;
             background-repeat: no-repeat !important;
             background-position: center !important;
@@ -184,18 +178,8 @@
             height: 34px !important; 
             top: 1px !important; 
         }
-
-        .select2-search__field {
-            height: 34px !important;
-            line-height: 34px !important;
-            padding: 0 10px !important;
-            box-sizing: border-box !important;
-        }
-
-        .select2-search__field::placeholder {
-            line-height: normal !important;
-            vertical-align: middle;
-        }
+        .select2-search__field { height: 34px !important; line-height: 34px !important; padding: 0 10px !important; box-sizing: border-box !important; }
+        .select2-search__field::placeholder { line-height: normal !important; vertical-align: middle; }
         
         /* Modal do Zoom Pop-up */
         .modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1050; display: none; background: rgba(0,0,0,0.5); overflow-y: auto; }
@@ -209,16 +193,11 @@
         .close:hover { opacity: 1; }
         .btn-primary { background-color: #F29620; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; }
         .btn-primary:hover { background-color: #d1811c; }
-        
-        /* Tabela dentro do Modal do Zoom */
         .modal-body .table { width: 100%; border-collapse: collapse; }
         .modal-body .table th { font-size: 12px; color: #2C75B9; padding: 8px; border-bottom: 2px solid #ddd; }
         .modal-body .table td { padding: 8px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 12.5px; color: #444; }
         .modal-body .table > tbody > tr:hover { background-color: #f4f6f9; }
-        
-        @media (max-width: 768px) {
-            .modal-dialog { width: 95%; margin: 10px auto; }
-        }
+        @media (max-width: 768px) { .modal-dialog { width: 95%; margin: 10px auto; } }
     </style>
 </head>
 <body>
@@ -451,9 +430,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>
-                                    <input type="text" class="form-control" name="codEvento" id="codEvento" readonly>
-                                </td>
+                                <td><input type="text" class="form-control" name="codEvento" id="codEvento" readonly></td>
                                 <td>
                                     <input type="zoom" class="form-control" name="descEvento" id="descEvento"
                                            data-zoom="{
@@ -469,15 +446,9 @@
                                                ]
                                            }">
                                 </td>
-                                <td>
-                                    <input type="text" class="form-control" name="tipoEvento" id="tipoEvento" readonly>
-                                </td>
-                                <td>
-                                    <input type="text" class="form-control" name="valorEvento" id="valorEvento" readonly>
-                                </td>
-                                <td>
-                                    <input type="text" class="form-control" name="valor" id="valor">
-                                </td>
+                                <td><input type="text" class="form-control" name="tipoEvento" id="tipoEvento" readonly></td>
+                                <td><input type="text" class="form-control" name="valorEvento" id="valorEvento" readonly></td>
+                                <td><input type="text" class="form-control" name="valor" id="valor"></td>
                             </tr>
                         </tbody>
                     </table>
@@ -547,34 +518,20 @@
     // ========================================================
     $(document).on('input', 'input[name^="valor___"]', function(e) {
         var index = this.name.split('___')[1];
-        
         var tipo = $("#valorEvento___" + index).val();
         if(!tipo) return; 
-        
         tipo = tipo.toUpperCase();
-        
         var v = this.value.replace(/\D/g, '');
-        if (v === '') {
-            this.value = '';
-            return;
-        }
+        if (v === '') { this.value = ''; return; }
 
         if (tipo === 'HORA') {
             if (v.length > 5) v = v.substring(0, 5); 
-            if (v.length > 2) {
-                v = v.replace(/(\d)(\d{2})$/, "$1:$2");
-            }
+            if (v.length > 2) v = v.replace(/(\d)(\d{2})$/, "$1:$2");
             this.value = v;
-        } 
-        else if (tipo === 'VALOR' || tipo === 'MONETARIO') {
+        } else { 
             v = (parseInt(v, 10) / 100).toFixed(2).replace('.', ',');
             v = v.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
-            this.value = 'R$ ' + v;
-        }
-        else { 
-            v = (parseInt(v, 10) / 100).toFixed(2).replace('.', ',');
-            v = v.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
-            this.value = v;
+            this.value = (tipo === 'VALOR' || tipo === 'MONETARIO') ? 'R$ ' + v : v;
         }
     });
 
@@ -582,9 +539,7 @@
         if (selectedItem.inputId == "empresaColab") {
             window["dptoObraColab"].disable(false); 
             var filter = "CODCOLIGADA," + selectedItem.COLIGADA;
-            if (selectedItem.CODFILIAL) {
-                filter += ",CODFILIAL," + selectedItem.CODFILIAL;
-            }
+            if (selectedItem.CODFILIAL) filter += ",CODFILIAL," + selectedItem.CODFILIAL;
             reloadZoomFilterValues("dptoObraColab", filter);
         }
 
@@ -603,54 +558,99 @@
             
             $("#gestor").val("Buscando gestor..."); 
             
-            setTimeout(function() {
-                try {
-                    var constraints = [];
-                    var codSecao = Array.isArray(selectedItem.CODSECAO) ? selectedItem.CODSECAO[0] : selectedItem.CODSECAO;
-                    var codColigada = Array.isArray(selectedItem.CODCOLIGADA) ? selectedItem.CODCOLIGADA[0] : selectedItem.CODCOLIGADA;
+            var codSecao = Array.isArray(selectedItem.CODSECAO) ? selectedItem.CODSECAO[0] : selectedItem.CODSECAO;
+            var codColigada = Array.isArray(selectedItem.CODCOLIGADA) ? selectedItem.CODCOLIGADA[0] : selectedItem.CODCOLIGADA;
+            
+            if (codSecao && codColigada) {
+                
+                var requestData = {
+                    "name": "ds_gestoresColaboradoresSecao",
+                    "fields": [],
+                    "constraints": [
+                        { "_field": "CODSECAO", "_initialValue": String(codSecao).trim(), "_finalValue": String(codSecao).trim(), "_type": 1, "_likeSearch": false },
+                        { "_field": "CODCOLIGADA", "_initialValue": String(codColigada).trim(), "_finalValue": String(codColigada).trim(), "_type": 1, "_likeSearch": false }
+                    ],
+                    "order": []
+                };
+
+                // Função global corrigida para extrair a lista de valores dinamicamente, ignorando a diferença das APIs
+                var processarRetorno = function(data) {
+                    var content = [];
                     
-                    if (codSecao) {
-                        constraints.push(DatasetFactory.createConstraint("CODSECAO", String(codSecao), String(codSecao), ConstraintType.MUST));
+                    // Extração inteligente baseada na resposta da API Rest Fluig
+                    if (data && Array.isArray(data.values)) {
+                        content = data.values; // Formato Endpoint getDataset Legado
+                    } else if (data && data.content && Array.isArray(data.content.values)) {
+                        content = data.content.values; // Formato WCMAPI dataset/datasets
+                    } else if (data && Array.isArray(data.content)) {
+                        content = data.content; // Formato padrão dataset/search
+                    } else if (Array.isArray(data)) {
+                        content = data;
                     }
-                    if (codColigada) {
-                        constraints.push(DatasetFactory.createConstraint("CODCOLIGADA", String(codColigada), String(codColigada), ConstraintType.MUST));
-                    }
+                    
+                    if (content && content.length > 0) {
+                        var row = content[0];
+                        if (row.ERRO) {
+                            console.log("Erro processado pelo script no backend: " + row.ERRO);
+                            $("#gestor").val("Erro ao ler integração (F12)");
+                            return;
+                        }
 
-                    if (constraints.length > 0) {
-                        var dsGestor = DatasetFactory.getDataset("ds_gestoresColaboradoresSecao", null, constraints, null);
+                        // Proteção extra contra dados "null" vindos do dataset
+                        var codGestor = row.CHAPASUBST && String(row.CHAPASUBST) !== "null" ? String(row.CHAPASUBST).trim() : "";
+                        var nomeGestor = row.NOME1 && String(row.NOME1) !== "null" ? String(row.NOME1).trim() : "";
                         
-                        if (dsGestor != null && dsGestor.values != null && dsGestor.values.length > 0) {
-                            var row = dsGestor.values[0];
-                            
-                            if (row.ERRO) {
-                                console.log("Erro interno no Dataset ds_gestoresColaboradoresSecao: " + row.ERRO);
-                                $("#gestor").val("Erro ao ler integração");
-                                return;
-                            }
-
-                            var codGestor = row.CHAPASUBST || "";
-                            var nomeGestor = row.NOME1 || "";
-                            
-                            if (codGestor && nomeGestor) {
-                                $("#gestor").val(codGestor + " - " + nomeGestor);
-                            } else if (nomeGestor) {
-                                $("#gestor").val(nomeGestor);
-                            } else if (codGestor) {
-                                $("#gestor").val(codGestor);
-                            } else {
-                                $("#gestor").val("Gestor cadastrado, mas sem nome");
-                            }
+                        if (codGestor !== "" && nomeGestor !== "") {
+                            $("#gestor").val(codGestor + " - " + nomeGestor);
+                        } else if (nomeGestor !== "") {
+                            $("#gestor").val(nomeGestor);
+                        } else if (codGestor !== "") {
+                            $("#gestor").val(codGestor);
                         } else {
-                            $("#gestor").val("Nenhum gestor encontrado na tabela");
+                            $("#gestor").val("Gestor cadastrado sem nome ou código");
                         }
                     } else {
-                        $("#gestor").val("Colaborador sem Seção/Coligada");
+                        $("#gestor").val("Nenhum gestor encontrado na tabela");
+                    }
+                };
+
+                try {
+                    if (typeof window.parent !== 'undefined' && window.parent.WCMAPI) {
+                        window.parent.WCMAPI.Create({
+                            url: "/api/public/ecm/dataset/datasets/",
+                            type: "POST",
+                            contentType: "application/json",
+                            data: JSON.stringify(requestData),
+                            success: processarRetorno,
+                            error: function(err) {
+                                console.error("Erro OAuth/WCMAPI: ", err);
+                                tentarFallback();
+                            }
+                        });
+                    } else {
+                        tentarFallback();
                     }
                 } catch(e) {
-                    console.error("Erro na busca do gestor: ", e);
-                    $("#gestor").val("Falha na execução");
+                    tentarFallback();
                 }
-            }, 150);
+
+                function tentarFallback() {
+                    $.ajax({
+                        url: '/ecm/api/rest/ecm/dataset/getDataset',
+                        type: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify(requestData),
+                        success: processarRetorno,
+                        error: function(err) {
+                            console.error("Erro definitivo na requisição do gestor: ", err);
+                            $("#gestor").val("Falha de comunicação (401)");
+                        }
+                    });
+                }
+
+            } else {
+                $("#gestor").val("Colaborador sem Seção/Coligada");
+            }
         }
         
         if (selectedItem.inputId && selectedItem.inputId.indexOf("descEvento") > -1) {
