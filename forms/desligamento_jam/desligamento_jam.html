@@ -3,27 +3,26 @@
 <head>
     <title>Desligamento - JAM ENGENHARIA</title>
     <meta charset="utf-8">
-    
     <link rel="icon" href="caminho_do_seu_favicon.ico" type="image/x-icon">
     
     <script type="text/javascript" src="/portal/resources/js/jquery/jquery.js"></script>
     <script type="text/javascript" src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
     <script type="text/javascript" src="/portal/resources/style-guide/js/fluig-style-guide.min.js" charset="utf-8"></script>
+    
     <script type="text/javascript" src="/webdesk/vcXMLRPC.js"></script>
+    <script type="text/javascript" src="fluigFormAttachment.min.js"></script>
     
     <style>
         /* =========================================
            RESET E BACKGROUND
         ========================================= */
         * { box-sizing: border-box; }
-        body, html { 
-            background: linear-gradient(135deg, #e6eef5 0%, #d5dfe8 100%); 
-            min-height: 100vh; 
-            font-family: 'Segoe UI', Helvetica, Arial, sans-serif; 
-            margin: 0; padding: 0; 
+        body, html {
+            background: linear-gradient(135deg, #e6eef5 0%, #d5dfe8 100%);
+            min-height: 100vh; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; margin: 0; padding: 0;
         }
         form { padding: 40px 20px; max-width: 98%; margin: 0 auto; }
-
+        
         /* =========================================
            SISTEMA DE GRID CUSTOMIZADO (FLEXBOX)
         ========================================= */
@@ -32,82 +31,94 @@
         .col-md-3 { flex: 0 0 25%; max-width: 25%; padding: 0 15px; }
         .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; }
         .col-md-6 { flex: 0 0 50%; max-width: 50%; padding: 0 15px; }
+        .col-md-12 { flex: 0 0 100%; max-width: 100%; padding: 0 15px; }
         .form-group { margin-bottom: 15px; width: 100%; }
-        
         @media (max-width: 768px) {
-            .col-md-3, .col-md-4, .col-md-6 { flex: 0 0 100%; max-width: 100%; }
+            .col-md-3, .col-md-4, .col-md-6, .col-md-12 { flex: 0 0 100%; max-width: 100%; }
         }
-
+        
         /* =========================================
            CABEÇALHO DA PÁGINA
         ========================================= */
-        .page-header { 
-            background-color: #ffffff; padding: 25px; border-radius: 12px; 
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06); 
-            border-top: 6px solid #2C75B9; text-align: center; margin-bottom: 35px; 
+        .page-header {
+            background-color: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            border-top: 6px solid #2C75B9; text-align: center; margin-bottom: 35px;
         }
-        .page-header h2 { font-weight: 800; color: #F29620; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; font-size: 24px; }
-
+        .page-header h2 {
+            font-weight: 800; color: #F29620; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; font-size: 24px;
+        }
+        
         /* =========================================
-           ESTILO DOS PAINÉIS (PANELS) E SEUS ÍCONES
+           ESTILO DOS PAINÉIS E TIMELINE DINÂMICA
         ========================================= */
-        .panel { border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); margin-bottom: 30px; background-color: #ffffff; overflow: hidden; display: block; width: 100%; border: none; }
+        .panel {
+            border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); margin-bottom: 30px;
+            background-color: #ffffff; overflow: hidden; display: block; width: 100%; border: none;
+        }
         .panel-heading { padding: 18px 25px; background-color: #2C75B9; color: white; }
-        #divAnalise .panel-heading { background-color: #F29620; }
-        #divReabertura .panel-heading { background-color: #1e5283; }
-        .panel-title { font-size: 17px; font-weight: 700; color: #ffffff; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        
+        /* Cores Dinâmicas da Timeline */
+        .painel-obs-dinamico > .panel-heading { background-color: #F29620; color: white; border: none; transition: background-color 0.3s; }
+        .painel-correcao-dinamico > .panel-heading { background-color: #d9534f !important; color: white; border: none; transition: background-color 0.3s; }
+        .painel-bpo-dinamico > .panel-heading { background-color: #1e5283 !important; color: white; border: none; transition: background-color 0.3s; }
+        .painel-acao-dinamico > .panel-heading { background-color: #34C759 !important; color: white; border: none; transition: background-color 0.3s; }
+        
+        .panel-title {
+            font-size: 17px; font-weight: 700; color: #ffffff; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 1px; margin: 0;
+        }
         .panel-body { padding: 30px 25px; }
         
-        /* RESTAURAÇÃO DOS ÍCONES APENAS NOS TÍTULOS DOS PAINÉIS */
-        .panel-title .fluigicon { 
-            margin-right: 10px; 
-            width: 18px; 
-            height: 18px; 
-            filter: brightness(0) invert(1);
-            display: inline-block; 
-            background-size: contain; 
-            background-repeat: no-repeat; 
-            background-position: center; 
+        .panel-title .fluigicon {
+            margin-right: 10px; width: 18px; height: 18px; filter: brightness(0) invert(1);
+            display: inline-block; background-size: contain; background-repeat: no-repeat; background-position: center;
         }
         .panel-title .fluigicon::before { content: none !important; }
-        
         .fluigicon-user-config { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h274.9c-2.4-6.8-3.4-14-2.6-21.3l6.8-60.9 1.2-11.1 7.9-7.9 77.3-77.3c-24.5-27.7-60-45.5-99.9-45.5zm45.3 145.3l-6.8 61c-1.1 10.2 7.5 18.8 17.6 17.6l60.9-6.8 137.9-137.9-71.7-71.7-137.9 137.8zM633 268.9L595.1 231c-9.3-9.3-24.5-9.3-33.8 0l-37.8 37.8-4.1 4.1 71.8 71.7 41.8-41.8c9.3-9.4 9.3-24.5 0-33.9z"/></svg>'); }
         .fluigicon-user { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"/></svg>'); }
         .fluigicon-file-doc { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M224 136V0H24C10.7 0 0 10.7 0 24v464c0 13.3 10.7 24 24 24h336c13.3 0 24-10.7 24-24V160H248c-13.2 0-24-10.8-24-24zm160-14.1v6.1H256V0h6.1c6.4 0 12.5 2.5 17 7l97.9 98c4.5 4.5 7 10.6 7 16.9z"/></svg>'); }
         .fluigicon-form { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M104 96H56c-13.3 0-24 10.7-24 24v336c0 13.3 10.7 24 24 24h400c13.3 0 24-10.7 24-24V120c0-13.3-10.7-24-24-24h-48V16c0-8.8-7.2-16-16-16h-64c-8.8 0-16 7.2-16 16v80H216V16c0-8.8-7.2-16-16-16h-64c-8.8 0-16 7.2-16 16v80zM24 496c-13.2 0-24-10.8-24-24V120c0-13.2 10.8-24 24-24h48v32c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32v-32h160v32c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32v-32h48c13.2 0 24 10.8 24 24v352c0 13.2-10.8 24-24 24H24zM160 264V240c0-13.3-10.7-24-24-24H88c-13.3 0-24 10.7-24 24v24c0 13.3 10.7 24 24 24h48c13.3 0 24-10.7 24-24zm0 128v-24c0-13.3-10.7-24-24-24H88c-13.3 0-24 10.7-24 24v24c0 13.3 10.7 24 24 24h48c13.3 0 24-10.7 24-24zm288-128v-24c0-13.3-10.7-24-24-24H200c-13.3 0-24 10.7-24 24v24c0 13.3 10.7 24 24 24h224c13.3 0 24-10.7 24-24zm0 128v-24c0-13.3-10.7-24-24-24H200c-13.3 0-24 10.7-24 24v24c0 13.3 10.7 24 24 24h224c13.3 0 24-10.7 24-24z"/></svg>'); }
         .fluigicon-money { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M384 192V128H192v64H384zM576 80c0-26.5-21.5-48-48-48H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h480c26.5 0 48-21.5 48-48V80zM128 128h320v192H128V128zm320 256H128v-32h320v32zm-32-128H160v-64h256v64z"/></svg>'); }
         .fluigicon-checked { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg>'); }
-
+        
         /* =========================================
            FORMULÁRIOS, INPUTS E LABELS
         ========================================= */
         label { font-weight: 700; color: #2C75B9; margin-bottom: 5px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
-        
-        .form-control { 
-            border-radius: 6px !important; 
-            border: 1px solid #c0c6cc !important; 
-            padding: 6px 12px !important;
-            height: 36px !important; 
-            line-height: 1.42857143 !important;
-            font-size: 13px !important; 
-            color: #444 !important; 
-            transition: all 0.3s ease; 
-            display: block; 
-            width: 100%; 
-            background-color: #fff; 
-            box-sizing: border-box; 
-            font-family: inherit;
+        .form-control {
+            border-radius: 6px !important; border: 1px solid #c0c6cc !important; padding: 6px 12px !important;
+            height: 36px !important; line-height: 1.42857143 !important; font-size: 13px !important;
+            color: #444 !important; transition: all 0.3s ease; display: block; width: 100%;
+            background-color: #fff; box-sizing: border-box; font-family: inherit;
         }
-        
         .form-control::-webkit-input-placeholder { line-height: normal !important; vertical-align: middle; }
         .form-control::-moz-placeholder { line-height: normal !important; vertical-align: middle; }
         .form-control:-ms-input-placeholder { line-height: normal !important; vertical-align: middle; }
         .form-control::placeholder { line-height: normal !important; vertical-align: middle; }
-
+        
+        textarea.form-control { height: auto !important; min-height: 100px !important; resize: vertical; padding: 10px 12px !important; }
         select.form-control { appearance: auto; }
         .form-control:focus { border-color: #F29620; box-shadow: 0 0 0 3px rgba(242, 150, 32, 0.15); outline: none; }
-        .form-control[readonly], .form-control[disabled] { background-color: #f4f6f9 !important; color: #7a828a !important; border-color: #e2e7ec !important; cursor: not-allowed; font-weight: 500; }
-
+        .form-control[readonly],
+        .form-control[disabled] { background-color: #f4f6f9 !important; color: #7a828a !important; border-color: #e2e7ec !important; cursor: not-allowed; font-weight: 500; }
+        
+        /* =========================================
+           ESTILOS DOS ANEXOS
+        ========================================= */
+        .caixa-anexo { background-color: #f8fafd; border: 2px dashed #b1c8df; border-radius: 10px; padding: 20px; margin-top: 15px; }
+        .caixa-anexo label { color: #1e5283 !important; font-size: 14px; display: block; margin-bottom: 10px; text-transform: none; font-weight: 600; }
+        .fluigFormAttachmentComponent { display: flex; width: 100%; gap: 8px; align-items: center; }
+        .fluigFormAttachmentComponent input { flex: 1; min-width: 0; }
+        .fluigFormAttachmentComponent_buttons { flex-shrink: 0; display: flex; gap: 5px; }
+        .fluigFormAttachmentComponent_buttons .btn i { display: none !important; }
+        .fluigFormAttachmentComponent_buttons .btn, .btn-anexo-historico {
+            width: 32px !important; height: 32px !important;
+            background-repeat: no-repeat !important; background-position: center !important; background-size: 14px !important;
+            padding: 0 !important; border-radius: 4px !important; transition: all 0.2s ease; cursor: pointer;
+        }
+        .fluigFormAttachmentBtnDeleteFile { background-color: #d9534f !important; border: 1px solid #d43f3a !important; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="%23ffffff" d="M135.2 17.7C140.6 6.8 151.7 0 163.8 0H284.2c12.1 0 23.2 6.8 28.6 17.7L320 32h96c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 96 0 81.7 0 64S14.3 32 32h96l7.2-14.3zM32 128H416V448c0 35.3-28.7 64-64 64H96c-35.3 0-64-28.7-64-64V128zm96 64c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16z"/></svg>') !important; }
+        .fluigFormAttachmentBtnUploadFile { background-color: #5cb85c !important; border: 1px solid #4cae4c !important; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="%23ffffff" d="M364.2 83.8c-24.4-24.4-64-24.4-88.4 0l-184 184c-42.1 42.1-42.1 110.3 0 152.4s110.3 42.1 152.4 0l152-152c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-152 152c-64 64-167.6 64-231.6 0s-64-167.6 0-231.6l184-184c46.3-46.3 121.3-46.3 167.6 0s46.3 121.3 0 167.6l-176 176c-28.6 28.6-75 28.6-103.6 0s-28.6-75 0-103.6l144-144c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-144 144c-6.7 6.7-6.7 17.7 0 24.4s17.7 6.7 24.4 0l176-176c24.4-24.4 24.4-64 0-88.4z"/></svg>') !important; }
+        .fluigFormAttachmentBtnViewerFile, .btn-anexo-historico { background-color: #5bc0de !important; border: 1px solid #46b8da !important; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="%23ffffff" d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.4 78.1-95.4 92.9-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.8-35.7-46.1-87.7-92.9-131.1C433.5 68.8 368.8 32 288 32zM128 256a160 160 0 1 1 320 0 160 160 0 1 1 -320 0zm160 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>') !important; }
+        
         /* =========================================
            CHECKBOX & TABELA
         ========================================= */
@@ -116,99 +127,63 @@
         .checkbox label { font-size: 13px; text-transform: none; color: #333; font-weight: 500; padding-left: 10px; margin: 0; cursor: pointer; display: flex; align-items: center; }
         
         .table, table[tablename] { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        .table > thead > tr > th, table[tablename] > thead > tr > th { background-color: #f4f6f9; color: #2C75B9; font-weight: 700; text-transform: uppercase; font-size: 12.5px; text-align: left; padding: 6px 10px; border-bottom: 2px solid #e2e7ec; }
-        .table > tbody > tr > td, table[tablename] > tbody > tr > td { padding: 6px 10px; vertical-align: middle; border-bottom: 1px solid #e2e7ec; font-size: 12.5px; }
-        .table-striped > tbody > tr:nth-of-type(odd) { background-color: #fafbfc; }
-
+        .table>thead>tr>th, table[tablename]>thead>tr>th {
+            background-color: #f4f6f9; color: #2C75B9; font-weight: 700; text-transform: uppercase; font-size: 12.5px; text-align: left; padding: 6px 10px; border-bottom: 2px solid #e2e7ec;
+        }
+        .table>tbody>tr>td, table[tablename]>tbody>tr>td { padding: 6px 10px; vertical-align: middle; border-bottom: 1px solid #e2e7ec; font-size: 12.5px; }
+        .table-striped>tbody>tr:nth-of-type(odd) { background-color: #fafbfc; }
+        
         /* =========================================
-           LUPA DO ZOOM: CENTRALIZADA E ISOLADA
+           LUPA DO ZOOM E TIMELINE
         ========================================= */
-        .input-group { 
-            display: flex !important; 
-            width: 100% !important; 
-            align-items: stretch !important; 
-            height: 36px !important; 
-        }
-        
-        .input-group .form-control { 
-            border-top-right-radius: 0 !important; 
-            border-bottom-right-radius: 0 !important; 
-            flex: 1 !important; 
-            margin: 0 !important; 
-            z-index: 1; 
-            height: 36px !important; 
-        }
-        
+        .input-group { display: flex !important; width: 100% !important; align-items: stretch !important; height: 36px !important; }
+        .input-group .form-control { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; flex: 1 !important; margin: 0 !important; z-index: 1; height: 36px !important; }
         .input-group-addon .fluigicon { display: none !important; }
-
-        .input-group-addon { 
-            background-color: #f4f6f9 !important; 
-            border: 1px solid #c0c6cc !important; 
-            border-left: none !important; 
-            border-radius: 0 6px 6px 0 !important; 
-            width: 40px !important; 
-            height: 36px !important; 
-            cursor: pointer; 
-            box-sizing: border-box !important; 
-            padding: 0 !important; 
-            margin: 0 !important; 
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="16" height="16"><path fill="%232C75B9" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>') !important;
-            background-repeat: no-repeat !important;
-            background-position: center !important;
-            background-size: 16px !important;
+        .input-group-addon {
+            background-color: #f4f6f9 !important; border: 1px solid #c0c6cc !important; border-left: none !important; border-radius: 0 6px 6px 0 !important; width: 40px !important; height: 36px !important; cursor: pointer; box-sizing: border-box !important; padding: 0 !important; margin: 0 !important;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="16" height="16"><path fill="%232C75B9" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>') !important; background-repeat: no-repeat !important; background-position: center !important; background-size: 16px !important;
         }
-        
-        /* Centralização para componentes Select2 nativos do Fluig */
-        .select2-container .select2-selection--single { 
-            height: 36px !important; 
-            border-radius: 6px !important; 
-            border: 1px solid #c0c6cc !important; 
-            padding: 6px 12px !important; 
-            display: flex !important;
-            align-items: center !important;
-        }
-        .select2-container--default .select2-selection--single .select2-selection__rendered { 
-            line-height: normal !important;
-            padding: 0 !important; 
-            font-size: 13px !important; 
-            color: #444 !important; 
-            width: 100%;
-        }
-        .select2-container--default .select2-selection--single .select2-selection__arrow { 
-            height: 34px !important; 
-            top: 1px !important; 
-        }
+        .select2-container .select2-selection--single { height: 36px !important; border-radius: 6px !important; border: 1px solid #c0c6cc !important; padding: 6px 12px !important; display: flex !important; align-items: center !important; }
+        .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: normal !important; padding: 0 !important; font-size: 13px !important; color: #444 !important; width: 100%; }
+        .select2-container--default .select2-selection--single .select2-selection__arrow { height: 34px !important; top: 1px !important; }
         .select2-search__field { height: 34px !important; line-height: 34px !important; padding: 0 10px !important; box-sizing: border-box !important; }
         .select2-search__field::placeholder { line-height: normal !important; vertical-align: middle; }
-        
-        /* Modal do Zoom Pop-up */
-        .modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1050; display: none; background: rgba(0,0,0,0.5); overflow-y: auto; }
-        .modal.in { display: block !important; }
-        .modal-dialog { position: relative; width: 600px; margin: 50px auto; background: #fff; border-radius: 12px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); font-family: 'Segoe UI', sans-serif; }
-        .modal-header { padding: 15px; border-bottom: 1px solid #e5e5e5; display:flex; justify-content: space-between; align-items: center; background-color: #2C75B9; color: white; border-radius: 12px 12px 0 0; }
-        .modal-title { margin: 0; font-size: 16px; font-weight: bold; }
-        .modal-body { position: relative; padding: 15px; max-height: 500px; overflow-y: auto; }
-        .modal-footer { padding: 15px; text-align: right; border-top: 1px solid #e5e5e5; }
-        .close { background: transparent; border: none; font-size: 24px; font-weight: bold; color: white; cursor: pointer; opacity: 0.8; }
-        .close:hover { opacity: 1; }
-        .btn-primary { background-color: #F29620; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .btn-primary:hover { background-color: #d1811c; }
-        .modal-body .table { width: 100%; border-collapse: collapse; }
-        .modal-body .table th { font-size: 12px; color: #2C75B9; padding: 8px; border-bottom: 2px solid #ddd; }
-        .modal-body .table td { padding: 8px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 12.5px; color: #444; }
-        .modal-body .table > tbody > tr:hover { background-color: #f4f6f9; }
-        @media (max-width: 768px) { .modal-dialog { width: 95%; margin: 10px auto; } }
+        #historico-timeline { display: flex; flex-direction: column; gap: 25px; margin-top: 30px; margin-bottom: 30px; }
+        .tabelas-ocultas { height: 0px; overflow: hidden; visibility: hidden; }
+        input[type="checkbox"][disabled]:checked { opacity: 1; accent-color: #4cae4c; }
     </style>
 </head>
 <body>
     <form name="form" role="form">
+        <!-- VARIÁVEIS OCULTAS RM -->
+        <input type="hidden" id="TxtChapa" name="TxtChapa" />
+        <input type="hidden" id="CodPessoa" name="CodPessoa" />
+        <input type="hidden" id="TxtNomeCol" name="TxtNomeCol" />
+        <input type="hidden" id="DtLimitFer" name="DtLimitFer" />
+        <input type="hidden" id="txtDtAdm" name="txtDtAdm" />
+        <input type="hidden" id="txtMembCipaCod" name="txtMembCipaCod" />
+        <input type="hidden" id="CodTipo" name="CodTipo" />
+        <input type="hidden" id="CodCategoria" name="CodCategoria" />
+        <input type="hidden" id="txtSalOrigem" name="txtSalOrigem" />
+        <input type="hidden" id="TEMPRAZOCONTR" name="TEMPRAZOCONTR" />
+        <input type="hidden" id="FIMPRAZOCONTR" name="FIMPRAZOCONTR" />
+        <input type="hidden" id="NROFICHAREG" name="NROFICHAREG" />
+        <input type="hidden" id="CODRECEBIMENTO" name="CODRECEBIMENTO" />
+        <input type="hidden" id="CodFilialDestino" name="CodFilialDestino" />
+        
+        <!-- VARIÁVEIS GLOBAIS DE AÇÃO (Gateway) -->
+        <input type="text" id="cpReaberturaChamado" name="cpReaberturaChamado" style="display:none;" />
+        <input type="text" id="cpParecerReabertura" name="cpParecerReabertura" style="display:none;" />
+        <input type="text" id="cpRespGestor2" name="cpRespGestor2" style="display:none;" />
+        <input type="text" id="cpDecisaoRH" name="cpDecisaoRH" style="display:none;" />
+        <input type="text" id="cpParecercol2" name="cpParecercol2" style="display:none;" />
+
         <div class="container-fluid">
-            
             <div class="page-header">
                 <h2>SOLICITAÇÃO DE DESLIGAMENTO</h2>
             </div>
-
-            <div class="panel panel-default">
+            
+            <div class="panel panel-default" id="painelSolicitante">
                 <div class="panel-heading">
                     <h3 class="panel-title"><i class="fluigicon fluigicon-user-config fluigicon-sm"></i> Dados do Solicitante</h3>
                 </div>
@@ -229,8 +204,8 @@
                     </div>
                 </div>
             </div>
-
-            <div class="panel panel-primary">
+            
+            <div class="panel panel-primary" id="painelColaborador">
                 <div class="panel-heading">
                     <h3 class="panel-title"><i class="fluigicon fluigicon-user fluigicon-sm"></i> Dados do Colaborador</h3>
                 </div>
@@ -238,8 +213,7 @@
                     <div class="row">
                         <div class="col-md-4 form-group">
                             <label for="empresaColab">Empresa-Filial</label>
-                            <input type="zoom" id="empresaColab" name="empresaColab"
-                                   data-zoom="{
+                            <input type="zoom" id="empresaColab" name="empresaColab" data-zoom="{
                                        'displayKey':'NOME',
                                        'datasetId':'ds_empresaFilial',
                                        'maximumSelectionLength':'1',
@@ -254,8 +228,7 @@
                         </div>
                         <div class="col-md-4 form-group">
                             <label for="dptoObraColab">Dpto/Obra</label>
-                            <input type="zoom" id="dptoObraColab" name="dptoObraColab"
-                                   data-zoom="{
+                            <input type="zoom" id="dptoObraColab" name="dptoObraColab" data-zoom="{
                                        'displayKey':'DESCRICAO',
                                        'datasetId':'ds_dptoObra',
                                        'maximumSelectionLength':'1',
@@ -272,8 +245,7 @@
                         </div>
                         <div class="col-md-4 form-group">
                             <label for="nomeColaborador">Nome do Colaborador</label>
-                            <input type="zoom" id="nomeColaborador" name="nomeColaborador"
-                                   data-zoom="{
+                            <input type="zoom" id="nomeColaborador" name="nomeColaborador" data-zoom="{
                                        'displayKey':'NOME',
                                        'datasetId':'ds_colaboradores',
                                        'maximumSelectionLength':'1',
@@ -288,12 +260,11 @@
                                            {'field':'CODCOLIGADA', 'visible':'false'},
                                            {'field':'CODFILIAL', 'visible':'false'},
                                            {'field':'CODSECAO', 'visible':'false'},
-                                           {'field':'COLUMN1', 'visible':'false'}
+                                           {'field':'ESTABILIDADE', 'visible':'false'}
                                        ]
                                    }" class="form-control" />
                         </div>
                     </div>
-                    
                     <div class="row">
                         <div class="col-md-3 form-group">
                             <label for="dataAdmissao">Data da Admissão</label>
@@ -328,8 +299,8 @@
                     </div>
                 </div>
             </div>
-
-            <div class="panel panel-primary">
+            
+            <div class="panel panel-primary" id="painelRescisao">
                 <div class="panel-heading">
                     <h3 class="panel-title"><i class="fluigicon fluigicon-file-doc fluigicon-sm"></i> Rescisão</h3>
                 </div>
@@ -350,8 +321,7 @@
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="motivoDesligamento">Motivo de Desligamento</label>
-                            <input type="zoom" id="motivoDesligamento" name="motivoDesligamento"
-                                   data-zoom="{
+                            <input type="zoom" id="motivoDesligamento" name="motivoDesligamento" data-zoom="{
                                        'displayKey':'DESCRICAO',
                                        'datasetId':'ds_motivoDesligamento',
                                        'maximumSelectionLength':'1',
@@ -394,8 +364,8 @@
                     </div>
                 </div>
             </div>
-
-            <div class="panel panel-default" id="divCheckList">
+            
+            <div class="panel panel-default" id="divCheckList" style="display:none;">
                 <div class="panel-heading">
                     <h3 class="panel-title"><i class="fluigicon fluigicon-form fluigicon-sm"></i> Check List Demissional</h3>
                 </div>
@@ -412,7 +382,7 @@
                     <div class="checkbox"><label><input type="checkbox" name="chkEsocial"> eSocial (S-2299/S-2399)</label></div>
                 </div>
             </div>
-
+            
             <div class="panel panel-default" id="divProventos">
                 <div class="panel-heading">
                     <h3 class="panel-title"><i class="fluigicon fluigicon-money fluigicon-sm"></i> Proventos e Descontos</h3>
@@ -432,19 +402,18 @@
                             <tr>
                                 <td><input type="text" class="form-control" name="codEvento" id="codEvento" readonly></td>
                                 <td>
-                                    <input type="zoom" class="form-control" name="descEvento" id="descEvento"
-                                           data-zoom="{
-                                               'displayKey':'DESCRICAO',
-                                               'datasetId':'ds_eventosRecisoes',
-                                               'maximumSelectionLength':'1',
-                                               'placeholder':'Pesquise o evento...',
-                                               'fields':[
-                                                   {'field':'DESCRICAO', 'label':'Descrição', 'standard':'true', 'search':'true'},
-                                                   {'field':'CODIGO', 'visible':'false'},
-                                                   {'field':'PROVDESCBASE', 'visible':'false'},
-                                                   {'field':'VALHORDIAREF', 'visible':'false'}
-                                               ]
-                                           }">
+                                    <input type="zoom" class="form-control" name="descEvento" id="descEvento" data-zoom="{
+                                                'displayKey':'DESCRICAO',
+                                                'datasetId':'ds_eventosRecisoes',
+                                                'maximumSelectionLength':'1',
+                                                'placeholder':'Pesquise o evento...',
+                                                'fields':[
+                                                    {'field':'DESCRICAO', 'label':'Descrição', 'standard':'true', 'search':'true'},
+                                                    {'field':'CODIGO', 'visible':'false'},
+                                                    {'field':'PROVDESCBASE', 'visible':'false'},
+                                                    {'field':'VALHORDIAREF', 'visible':'false'}
+                                                ]
+                                            }">
                                 </td>
                                 <td><input type="text" class="form-control" name="tipoEvento" id="tipoEvento" readonly></td>
                                 <td><input type="text" class="form-control" name="valorEvento" id="valorEvento" readonly></td>
@@ -455,248 +424,677 @@
                 </div>
             </div>
 
-            <div class="panel panel-info" id="divAnalise">
-                <div class="panel-heading">
-                    <h3 class="panel-title"><i class="fluigicon fluigicon-checked fluigicon-sm"></i> Resposta RH</h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label>Analista Responsável (RH)</label>
-                            <input type="text" name="cpRespGestor2" id="cpRespGestor2" class="form-control" readonly />
-                        </div>
-                        <div class="col-md-6 form-group">
-                            <label>Decisão</label>
-                            <select name="cpDecisaoRH" id="cpDecisaoRH" class="form-control">
-                                <option value="">Selecione...</option>
-                                <option value="Correto">Enviar solução</option>
-                                <option value="Incorreto">Devolver para o solicitante</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label for="cpParecercol2">Parecer do RH / Justificativa</label>
-                            <textarea name="cpParecercol2" id="cpParecercol2" class="form-control" rows="3" placeholder="Insira a justificativa em caso de devolução..."></textarea>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- TIMELINE LIMPA: Aqui os painéis preenchidos serão injetados dinamicamente -->
+            <div id="historico-timeline"></div>
 
-            <div class="panel panel-primary" id="divReabertura">
-                <div class="panel-heading">
-                    <h3 class="panel-title"><i class="fluigicon fluigicon-checked fluigicon-sm"></i> Ação do Solicitante</h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label for="cpReaberturaChamado">Ação *</label>
-                            <select name="cpReaberturaChamado" id="cpReaberturaChamado" class="form-control">
-                                <option value="">Selecione...</option>
-                                <option value="2">Finalizar (Aceitar Resposta)</option>
-                                <option value="1">Reencaminhar (Devolver para o RH)</option>
-                                <option value="3">Cancelar Solicitação</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- TABELA ORIGINAL OCULTA: Serve para gravar os dados Pai x Filho da Timeline -->
+            <div class="tabelas-ocultas">
+                <table class="table" tablename="tbInteracoes" id="tbInteracoes" noaddbutton="true" nodeletebutton="true" style="border:none; margin:0; padding:0; width:100%;">
+                    <thead><tr class="hide"><th></th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-interacao" style="border:none; padding:0;">
+                                
+                                <input type="text" name="tipoInteracao" id="tipoInteracao" style="display:none;" />
+                                
+                                <!-- DIV 1: PAINEL SOLICITANTE INICIAL -->
+                                <div class="panel panel-default painel-obs-dinamico painel-solicitante-dinamico" style="margin-bottom: 30px;">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                            <i class="fluigicon fluigicon-file-doc fluigicon-sm"></i>
+                                            <span class="titulo-painel-solicitante">Observações e Anexos</span>
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-md-12 form-group">
+                                                <label>Observações Gerais</label>
+                                                <textarea class="form-control" rows="4" name="cpObservacoesGerais_tb" id="cpObservacoesGerais_tb" placeholder="Insira aqui observações adicionais..."></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row row-anexo-interno">
+                                            <div class="col-md-12">
+                                                <div class="caixa-anexo">
+                                                    <label><span class="fluigicon fluigicon-paperclip"></span> Documento Anexo</label>
+                                                    <div class="fluigFormAttachmentComponent">
+                                                        <input type="text" class="form-control" readonly name="cpAnexoGeral_tb" id="cpAnexoGeral_tb" data-filename="Anexo_Geral_Recisao" data-accept="*">
+                                                        <div class="fluigFormAttachmentComponent_buttons area-botoes-anexo" style="display:none;">
+                                                            <button type="button" class="btn-anexo-historico btn-visualizar-injetado" title="Visualizar Anexo" style="display:none;"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- DIV 2: PAINEL BPO (OPERAÇÃO IRHO) -->
+                                <div class="panel panel-info painel-bpo-dinamico" style="margin-bottom: 30px;">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                            <i class="fluigicon fluigicon-checked fluigicon-sm"></i>
+                                            <span class="titulo-painel-bpo">Operação IRHO</span>
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-md-6 form-group">
+                                                <label>Analista Responsável (RH)</label>
+                                                <input type="text" name="cpRespGestor2_tb" id="cpRespGestor2_tb" class="form-control" readonly />
+                                            </div>
+                                            <div class="col-md-6 form-group">
+                                                <label>Decisão</label>
+                                                <select name="cpDecisaoRH_tb" id="cpDecisaoRH_tb" class="form-control" onchange="$('#cpDecisaoRH').val(this.value); tratarAcaoBPO(this);">
+                                                    <option value="">Selecione...</option>
+                                                    <option value="Correto">Enviar solução</option>
+                                                    <option value="Incorreto">Devolver para o solicitante</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- Nova Div englobando o Parecer para Ocultar/Mostrar -->
+                                        <div class="row linha-parecer-bpo" style="display: none;">
+                                            <div class="col-md-12 form-group">
+                                                <label>Parecer do RH / Justificativa</label>
+                                                <textarea class="form-control" rows="3" name="cpParecercol2_tb" id="cpParecercol2_tb" onkeyup="$('#cpParecercol2').val(this.value)" onchange="$('#cpParecercol2').val(this.value)" placeholder="Escreva observações ou os motivos da devolução..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- DIV 3: PAINEL CORREÇÃO -->
+                                <div class="panel panel-danger painel-correcao-dinamico" style="margin-bottom: 30px;">
+                                    <div class="panel-heading" style="background-color: #d9534f !important; color: white; border: none;">
+                                        <h3 class="panel-title">
+                                            <i class="fluigicon fluigicon-form fluigicon-sm"></i>
+                                            <span class="titulo-painel-correcao">Correção</span>
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-md-12 form-group">
+                                                <label>Observações da Correção</label>
+                                                <textarea class="form-control" rows="4" name="cpObservacoesCorrecao_tb" id="cpObservacoesCorrecao_tb" placeholder="Insira as observações sobre a correção..."></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row row-anexo-interno">
+                                            <div class="col-md-12">
+                                                <div class="caixa-anexo">
+                                                    <label><span class="fluigicon fluigicon-paperclip"></span> Documento Anexo (Correção)</label>
+                                                    <div class="fluigFormAttachmentComponent">
+                                                        <input type="text" class="form-control" readonly name="cpAnexoCorrecao_tb" id="cpAnexoCorrecao_tb" data-filename="Anexo_Correcao_Recisao" data-accept="*">
+                                                        <div class="fluigFormAttachmentComponent_buttons area-botoes-anexo" style="display:none;">
+                                                            <button type="button" class="btn-anexo-historico btn-visualizar-injetado" title="Visualizar Anexo" style="display:none;"></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- DIV 4: PAINEL AÇÃO SOLICITANTE -->
+                                <div class="panel panel-primary painel-acao-dinamico" style="margin-bottom: 30px;">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                            <i class="fluigicon fluigicon-checked fluigicon-sm"></i>
+                                            <span class="titulo-painel-acao">Ação do Solicitante</span>
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-md-12 form-group">
+                                                <label>Ação *</label>
+                                                <select name="cpReaberturaChamado_tb" id="cpReaberturaChamado_tb" class="form-control" onchange="$('#cpReaberturaChamado').val(this.value); tratarAcaoSolicitante(this);">
+                                                    <option value="">Selecione...</option>
+                                                    <option value="2">Finalizar (Aceitar Resposta)</option>
+                                                    <option value="1">Reencaminhar (Devolver para o RH)</option>
+                                                    <option value="3">Cancelar Solicitação</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- Nova Div englobando a Resposta para Ocultar/Mostrar dependendo da Ação -->
+                                        <div class="row linha-parecer-acao" style="display: none;">
+                                            <div class="col-md-12 form-group">
+                                                <label>Resposta / Parecer</label>
+                                                <textarea rows="3" class="form-control" name="cpParecerReabertura_tb" id="cpParecerReabertura_tb" onkeyup="$('#cpParecerReabertura').val(this.value)" onchange="$('#cpParecerReabertura').val(this.value)" placeholder="Descreva o motivo da sua ação..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div> <!-- Fim Tabela Oculta -->
+            
         </div>
     </form>
-
-<script type="text/javascript">
-    $(document).ready(function() {
-        setTimeout(function() {
-            if(window["dptoObraColab"]) window["dptoObraColab"].disable(true);
-            if(window["nomeColaborador"]) window["nomeColaborador"].disable(true); 
-        }, 500);
-    });
     
-    // ========================================================
-    // APLICAÇÃO DE MÁSCARA DINÂMICA NO CAMPO "VALOR"
-    // ========================================================
-    $(document).on('input', 'input[name^="valor___"]', function(e) {
-        var index = this.name.split('___')[1];
-        var tipo = $("#valorEvento___" + index).val();
-        if(!tipo) return; 
-        tipo = tipo.toUpperCase();
-        var v = this.value.replace(/\D/g, '');
-        if (v === '') { this.value = ''; return; }
-
-        if (tipo === 'HORA') {
-            if (v.length > 5) v = v.substring(0, 5); 
-            if (v.length > 2) v = v.replace(/(\d)(\d{2})$/, "$1:$2");
-            this.value = v;
-        } else { 
-            v = (parseInt(v, 10) / 100).toFixed(2).replace('.', ',');
-            v = v.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
-            this.value = (tipo === 'VALOR' || tipo === 'MONETARIO') ? 'R$ ' + v : v;
-        }
-    });
-
-    function setSelectedZoomItem(selectedItem) {
-        if (selectedItem.inputId == "empresaColab") {
-            window["dptoObraColab"].disable(false); 
-            var filter = "CODCOLIGADA," + selectedItem.COLIGADA;
-            if (selectedItem.CODFILIAL) filter += ",CODFILIAL," + selectedItem.CODFILIAL;
-            reloadZoomFilterValues("dptoObraColab", filter);
-        }
-
-        if (selectedItem.inputId == "dptoObraColab") {
-            window["nomeColaborador"].disable(false); 
-            reloadZoomFilterValues("nomeColaborador", "CODSECAO," + selectedItem.CODIGO);
-        }
-
-        if (selectedItem.inputId == "nomeColaborador") {
-            $("#matricula").val(selectedItem.CHAPA || "");
-            $("#cargo").val(selectedItem.CARGO || "");
-            $("#dataAdmissao").val(selectedItem.DATAADMISSAO || "");
-            $("#tipoFuncionario").val(selectedItem.TIPOFUNCIONARIO || "");
-            $("#codSituacao").val(selectedItem.SITUACAO || "");
-            $("#estabilidade").val(selectedItem.COLUMN1 || "");
-            
-            $("#gestor").val("Buscando gestor..."); 
-            
-            var codSecao = Array.isArray(selectedItem.CODSECAO) ? selectedItem.CODSECAO[0] : selectedItem.CODSECAO;
-            var codColigada = Array.isArray(selectedItem.CODCOLIGADA) ? selectedItem.CODCOLIGADA[0] : selectedItem.CODCOLIGADA;
-            
-            if (codSecao && codColigada) {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            setTimeout(function () {
+                if (window["dptoObraColab"]) window["dptoObraColab"].disable(true);
+                if (window["nomeColaborador"]) window["nomeColaborador"].disable(true);
                 
-                var requestData = {
-                    "name": "ds_gestoresColaboradoresSecao",
-                    "fields": [],
-                    "constraints": [
-                        { "_field": "CODSECAO", "_initialValue": String(codSecao).trim(), "_finalValue": String(codSecao).trim(), "_type": 1, "_likeSearch": false },
-                        { "_field": "CODCOLIGADA", "_initialValue": String(codColigada).trim(), "_finalValue": String(codColigada).trim(), "_type": 1, "_likeSearch": false }
-                    ],
-                    "order": []
-                };
+                var atvAtual = (typeof ATIVIDADE_ATUAL !== 'undefined') ? ATIVIDADE_ATUAL : 0;
+                var modo = (typeof MODO_FORMULARIO !== 'undefined') ? MODO_FORMULARIO : 'ADD';
+                
+                $(".fluigicon-trash").hide();
 
-                // Função global corrigida para extrair a lista de valores dinamicamente, ignorando a diferença das APIs
-                var processarRetorno = function(data) {
-                    var content = [];
+                // Lógica de visualização do Checklist (Exclusivo da Atv 4)
+                if (atvAtual == 4) {
+                    $("#divCheckList").show();
+                } else if (modo === "VIEW") {
+                    $("#divCheckList").hide(); // Garante que não apareça na visualização histórica
+                }
+
+                // CONSTRUÇÃO LÓGICA DO HISTÓRICO (Ignorado em Modo Visualização)
+                if (modo !== "VIEW") {
+                    var $clonedRows = $("input[id^='tipoInteracao___']").closest("tr");
+                    var totalRows = $clonedRows.length;
                     
-                    // Extração inteligente baseada na resposta da API Rest Fluig
-                    if (data && Array.isArray(data.values)) {
-                        content = data.values; // Formato Endpoint getDataset Legado
-                    } else if (data && data.content && Array.isArray(data.content.values)) {
-                        content = data.content.values; // Formato WCMAPI dataset/datasets
-                    } else if (data && Array.isArray(data.content)) {
-                        content = data.content; // Formato padrão dataset/search
-                    } else if (Array.isArray(data)) {
-                        content = data;
+                    var lastType = totalRows > 0 ? $clonedRows.last().find("input[id^='tipoInteracao___']").val() : "";
+
+                    if (atvAtual == 0 || atvAtual == 3) {
+                        if (totalRows <= 1) adicionarInteracao("SOLICITANTE");
+                    } 
+                    else if (atvAtual == 4) {
+                        if (lastType !== "BPO") adicionarInteracao("BPO");
+                    } 
+                    else if (atvAtual == 6) {
+                        if (lastType !== "CORRECAO") adicionarInteracao("CORRECAO");
                     }
+                    else if (atvAtual == 11) {
+                        if (lastType !== "ACAO") adicionarInteracao("ACAO");
+                    }
+                }
+                
+                aplicarCongelamento();
+                restaurarEstilosPaineisDeObservacao();
+            }, 1200);
+        });
+
+        // ========================================================
+        // APLICAÇÃO DE MÁSCARA DINÂMICA NO CAMPO "VALOR"
+        // ========================================================
+        $(document).on('input', 'input[name^="valor___"]', function (e) {
+            var index = this.name.split('___')[1];
+            var tipo = $("#valorEvento___" + index).val();
+
+            if (!tipo) return;
+            tipo = tipo.toUpperCase();
+
+            var v = this.value.replace(/\D/g, '');
+            if (v === '') { this.value = ''; return; }
+
+            if (tipo === 'HORA') {
+                if (v.length > 5) v = v.substring(0, 5);
+                if (v.length > 2) v = v.replace(/(\d)(\d{2})$/, "$1:$2");
+                this.value = v;
+            } else {
+                v = (parseInt(v, 10) / 100).toFixed(2).replace('.', ',');
+                v = v.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
+                this.value = (tipo === 'VALOR' || tipo === 'MONETARIO') ? 'R$ ' + v : v;
+            }
+        });
+
+        // ========================================================
+        // FUNÇÕES DE CRIAÇÃO E CONGELAMENTO DO HISTÓRICO
+        // ========================================================
+        
+        window.tratarAcaoBPO = function(obj) {
+            var $painel = $(obj).closest('.panel-body');
+            var valor = $(obj).val();
+            
+            if(valor === 'Incorreto') {
+                $painel.find('.linha-parecer-bpo').slideDown(300);
+            } else {
+                $painel.find('.linha-parecer-bpo').slideUp(300);
+                $painel.find('textarea[name^="cpParecercol2_tb"]').val('').trigger('change');
+                $('#cpParecercol2').val('');
+            }
+        }
+
+        // Nova função para mostrar/esconder o parecer da Ação do Solicitante
+        window.tratarAcaoSolicitante = function(obj) {
+            var $painel = $(obj).closest('.panel-body');
+            var valor = $(obj).val();
+            
+            if(valor === '1') { // 1 = Reencaminhar (Devolver para o RH)
+                $painel.find('.linha-parecer-acao').slideDown(300);
+            } else {
+                $painel.find('.linha-parecer-acao').slideUp(300);
+                $painel.find('textarea[name^="cpParecerReabertura_tb"]').val('').trigger('change');
+                $('#cpParecerReabertura').val('');
+            }
+        }
+
+        function adicionarInteracao(tipo) {
+            var rowId = null;
+            var $linhas = $("input[id^='tipoInteracao___']").closest("tr");
+            
+            // Procura se a última linha gerada pelo fluig está vazia (evita duplicação)
+            if ($linhas.length > 0) {
+                var $ultima = $linhas.last();
+                var tipoAtual = $ultima.find("input[id^='tipoInteracao___']").val();
+                if (!tipoAtual || tipoAtual === "") {
+                    rowId = $ultima.find("input[id^='tipoInteracao___']").attr("id").split("___")[1];
+                }
+            }
+            
+            if (!rowId) {
+                rowId = wdkAddChild('tbInteracoes');
+            }
+            
+            $(".fluigicon-trash").hide();
+            
+            var $linha = $("#tipoInteracao___" + rowId).closest("tr");
+            $("#tipoInteracao___" + rowId).val(tipo);
+
+            $linha.find(".painel-solicitante-dinamico, .painel-bpo-dinamico, .painel-correcao-dinamico, .painel-acao-dinamico").hide();
+
+            if (tipo === "SOLICITANTE") {
+                $linha.find(".painel-solicitante-dinamico").show();
+                $("#cpAnexoGeral_tb___" + rowId).fluigFormAttachment({ showActionButton: true, prefixName: true });
+            } else if (tipo === "CORRECAO") {
+                $linha.find(".painel-correcao-dinamico").show();
+                $("#cpAnexoCorrecao_tb___" + rowId).fluigFormAttachment({ showActionButton: true, prefixName: true });
+            } else if (tipo === "BPO") {
+                $linha.find(".painel-bpo-dinamico").show();
+                $("#cpRespGestor2_tb___" + rowId).val($("#cpRespGestor2").val());
+                $("#cpDecisaoRH").val("");
+                $("#cpParecercol2").val("");
+            } else if (tipo === "ACAO") {
+                $linha.find(".painel-acao-dinamico").show();
+                $("#cpReaberturaChamado").val("");
+                $("#cpParecerReabertura").val("");
+            }
+        }
+
+        function getFieldValue($container, fieldBaseName) {
+            var $el = $container.find("[id*='" + fieldBaseName + "___']");
+            if ($el.length === 0) return "";
+
+            var val = "";
+            if ($el.is("input") || $el.is("textarea")) {
+                val = $el.val();
+            } else if ($el.is("select")) {
+                val = $el.val();
+                if (!val) val = $el.find("option:selected").text();
+            } else {
+                val = $el.text();
+            }
+            return (val || "").trim();
+        }
+
+        function aplicarCongelamento() {
+            var atvAtual = (typeof ATIVIDADE_ATUAL !== 'undefined') ? ATIVIDADE_ATUAL : 0;
+            var modo = (typeof MODO_FORMULARIO !== 'undefined') ? MODO_FORMULARIO : 'ADD';
+
+            if (modo == "VIEW" || atvAtual == 4 || atvAtual == 6 || atvAtual == 11) {
+                var secoesFixas = ["#painelSolicitante", "#painelColaborador", "#painelRescisao", "#divCheckList", "#divProventos"];
+
+                $.each(secoesFixas, function(i, secao) {
+                    // Checklist só deve ficar readonly se não for a atv 4
+                    if (secao === "#divCheckList" && atvAtual == 4 && modo !== "VIEW") return;
+
+                    $(secao).find("input, select, textarea").prop("readonly", true).css("pointer-events", "none").css("background-color", "#f4f6f9");
+                    $(secao).find("input[type=checkbox]").css("pointer-events", "none");
                     
-                    if (content && content.length > 0) {
-                        var row = content[0];
-                        if (row.ERRO) {
-                            console.log("Erro processado pelo script no backend: " + row.ERRO);
-                            $("#gestor").val("Erro ao ler integração (F12)");
-                            return;
-                        }
+                    // Bloqueio Forçado para Campos Zoom (Select2)
+                    $(secao).find(".select2-container").css("pointer-events", "none");
+                    $(secao).find(".select2-selection").css("background-color", "#f4f6f9");
 
-                        // Proteção extra contra dados "null" vindos do dataset
-                        var codGestor = row.CHAPASUBST && String(row.CHAPASUBST) !== "null" ? String(row.CHAPASUBST).trim() : "";
-                        var nomeGestor = row.NOME1 && String(row.NOME1) !== "null" ? String(row.NOME1).trim() : "";
-                        
-                        if (codGestor !== "" && nomeGestor !== "") {
-                            $("#gestor").val(codGestor + " - " + nomeGestor);
-                        } else if (nomeGestor !== "") {
-                            $("#gestor").val(nomeGestor);
-                        } else if (codGestor !== "") {
-                            $("#gestor").val(codGestor);
-                        } else {
-                            $("#gestor").val("Gestor cadastrado sem nome ou código");
-                        }
-                    } else {
-                        $("#gestor").val("Nenhum gestor encontrado na tabela");
-                    }
-                };
-
-                try {
-                    if (typeof window.parent !== 'undefined' && window.parent.WCMAPI) {
-                        window.parent.WCMAPI.Create({
-                            url: "/api/public/ecm/dataset/datasets/",
-                            type: "POST",
-                            contentType: "application/json",
-                            data: JSON.stringify(requestData),
-                            success: processarRetorno,
-                            error: function(err) {
-                                console.error("Erro OAuth/WCMAPI: ", err);
-                                tentarFallback();
-                            }
+                    if (secao === "#divProventos") {
+                        $(secao).find("button").css("pointer-events", "none");
+                        $("input[id^='descEvento___']").each(function() {
+                            var zId = $(this).attr("id");
+                            try { if (window[zId]) window[zId].disable(true); } catch(e) {}
                         });
+                    }
+                });
+                
+                var zooms = ["empresaColab", "dptoObraColab", "nomeColaborador", "motivoDesligamento"];
+                zooms.forEach(function(z) { 
+                    try { if (window[z]) window[z].disable(true); } catch(e) {} 
+                });
+            }
+
+            var $clonedRows = $("input[id^='tipoInteracao___']").closest("tr");
+            var totalLinhas = $clonedRows.length;
+
+            $clonedRows.each(function(index) {
+                var $linhaAtual = $(this);
+                var isLast = (index === totalLinhas - 1);
+                var tipo = getFieldValue($linhaAtual, "tipoInteracao");
+                
+                if (tipo === "") {
+                    var obsCor = getFieldValue($linhaAtual, "cpObservacoesCorrecao_tb");
+                    var decisaoBPO = getFieldValue($linhaAtual, "cpDecisaoRH_tb");
+                    var acaoChamado = getFieldValue($linhaAtual, "cpReaberturaChamado_tb");
+
+                    if (obsCor !== "") tipo = "CORRECAO";
+                    else if (decisaoBPO !== "") tipo = "BPO";
+                    else if (acaoChamado !== "") tipo = "ACAO";
+                    else tipo = "SOLICITANTE";
+                }
+
+                var congelarLinha = false;
+                
+                if (modo === "VIEW") {
+                    congelarLinha = true;
+                } else if (atvAtual == 4) {
+                    congelarLinha = !(isLast && tipo === "BPO");
+                } else if (atvAtual == 6) {
+                    congelarLinha = !(isLast && tipo === "CORRECAO");
+                } else if (atvAtual == 11) {
+                    congelarLinha = !(isLast && tipo === "ACAO");
+                } else {
+                    congelarLinha = true;
+                }
+
+                if ((atvAtual == 0 || atvAtual == 3) && tipo === "SOLICITANTE" && isLast) {
+                    congelarLinha = false;
+                }
+
+                if (congelarLinha) {
+                    $linhaAtual.find("input, select, textarea").prop("readonly", true).css("pointer-events", "none").css("background-color", "#f4f6f9");
+                    
+                    if (tipo === "SOLICITANTE" || tipo === "CORRECAO") {
+                        var isCorrecao = (tipo === "CORRECAO");
+                        var anexoGeral = getFieldValue($linhaAtual, "cpAnexoGeral_tb");
+                        var anexoCor = getFieldValue($linhaAtual, "cpAnexoCorrecao_tb");
+                        var nomeArquivo = isCorrecao ? anexoCor : anexoGeral;
+                        
+                        $linhaAtual.find(".fluigFormAttachmentBtnDeleteFile, .fluigFormAttachmentBtnUploadFile").hide();
+                        
+                        if (nomeArquivo !== "") {
+                            $linhaAtual.find(".row-anexo-interno").show();
+                            $linhaAtual.find(".area-botoes-anexo").show();
+                            var $btnVis = $linhaAtual.find(".btn-visualizar-injetado");
+                            $btnVis.show();
+                            
+                            $btnVis.off("click").on("click", function() {
+                                abrirAnexoFluigNativo(nomeArquivo);
+                            });
+                        } else {
+                            $linhaAtual.find(".row-anexo-interno").hide();
+                        }
+                    }
+                }
+            });
+        }
+
+        function restaurarEstilosPaineisDeObservacao() {
+            var contSol = 0;
+            var contBPO = 0;
+            var contCor = 0;
+            var contAcao = 0;
+            var modo = (typeof MODO_FORMULARIO !== 'undefined') ? MODO_FORMULARIO : 'ADD';
+            
+            var timeline = $("#historico-timeline");
+            
+            var $clonedRows = $("input[id^='tipoInteracao___']").closest("tr");
+            var totalLinhas = $clonedRows.length;
+
+            $clonedRows.each(function(index) {
+                var $linha = $(this);
+                var isLast = (index === totalLinhas - 1);
+                
+                $linha.find(".painel-solicitante-dinamico, .painel-bpo-dinamico, .painel-correcao-dinamico, .painel-acao-dinamico").hide();
+
+                var tipo = getFieldValue($linha, "tipoInteracao");
+                var obsCor = getFieldValue($linha, "cpObservacoesCorrecao_tb");
+                var decisaoBPO = getFieldValue($linha, "cpDecisaoRH_tb");
+                var parecerBPO = getFieldValue($linha, "cpParecercol2_tb");
+                var acaoChamado = getFieldValue($linha, "cpReaberturaChamado_tb");
+                var parecerAcao = getFieldValue($linha, "cpParecerReabertura_tb");
+                
+                if (tipo === "") {
+                    if (obsCor !== "") tipo = "CORRECAO";
+                    else if (decisaoBPO !== "") tipo = "BPO";
+                    else if (acaoChamado !== "") tipo = "ACAO";
+                    else tipo = "SOLICITANTE";
+                }
+
+                var temConteudo = false;
+                
+                if (tipo === "SOLICITANTE") temConteudo = true; 
+                if (tipo === "BPO" && (parecerBPO !== "" || (decisaoBPO !== "" && decisaoBPO !== "Selecione..."))) temConteudo = true;
+                if (tipo === "CORRECAO" && obsCor !== "") temConteudo = true;
+                if (tipo === "ACAO" && (acaoChamado !== "" && acaoChamado !== "Selecione...")) temConteudo = true;
+
+                if (!temConteudo) { 
+                    if (modo === "VIEW" || !isLast) { return; } 
+                }
+
+                var $painelAExtrair = null;
+                
+                if (tipo === "SOLICITANTE") {
+                    contSol++;
+                    $painelAExtrair = $linha.find(".painel-solicitante-dinamico");
+                    $painelAExtrair.show();
+                    $painelAExtrair.find(".titulo-painel-solicitante").text("Observações e Anexos");
+
+                } else if (tipo === "CORRECAO") {
+                    contCor++;
+                    $painelAExtrair = $linha.find(".painel-correcao-dinamico");
+                    $painelAExtrair.show();
+                    $painelAExtrair.find(".titulo-painel-correcao").text("Correção " + contCor);
+
+                } else if (tipo === "BPO") {
+                    contBPO++;
+                    $painelAExtrair = $linha.find(".painel-bpo-dinamico");
+                    $painelAExtrair.show();
+                    $painelAExtrair.find(".titulo-painel-bpo").text("Operação IRHO " + contBPO);
+                    
+                    if (parecerBPO !== "") {
+                        $painelAExtrair.find(".linha-parecer-bpo").show();
                     } else {
+                        $painelAExtrair.find(".linha-parecer-bpo").hide();
+                    }
+
+                } else if (tipo === "ACAO") {
+                    contAcao++;
+                    $painelAExtrair = $linha.find(".painel-acao-dinamico");
+                    $painelAExtrair.show();
+                    $painelAExtrair.find(".titulo-painel-acao").text("Ação do Solicitante " + contAcao);
+                    
+                    // Exibe a div do parecer no histórico SE a ação foi "1" (Reencaminhar)
+                    if (acaoChamado === "1") {
+                        $painelAExtrair.find(".linha-parecer-acao").show();
+                    } else {
+                        $painelAExtrair.find(".linha-parecer-acao").hide();
+                    }
+                }
+                
+                if ($painelAExtrair && $painelAExtrair.length > 0) {
+                    $painelAExtrair.css({"margin-bottom": "0", "display": "block", "visibility": "visible"});
+                    timeline.append($painelAExtrair);
+                }
+            });
+        }
+
+        function abrirAnexoFluigNativo(fileName) {
+            try {
+                if (!parent.ECM || !parent.ECM.attachmentTable) return;
+
+                var attachIndex = parent.ECM.attachmentTable.getData().findIndex(function(a) { return a.description === fileName; });
+                
+                if (attachIndex === -1) {
+                    FLUIGC.toast({title: "Atenção", message: "Anexo não encontrado. Acesse pela aba 'Anexos'.", type: "warning"});
+                    return;
+                }
+
+                var e = parent.ECM.attachmentTable.getRow(attachIndex);
+                
+                if (e.documentId) {
+                    var t = parent.WCMAPI ? parent.WCMAPI.tenantCode || parent.WCMAPI.organizationId : 1;
+                    parent.WKFViewAttachment.openAttachmentView(t, e.documentId, e.version);
+                } else {
+                    FLUIGC.toast({title: "Aviso", message: "Arquivo não sincronizado. Envie a solicitação primeiro.", type: "info"});
+                }
+
+            } catch(e) {
+                console.error(e);
+                FLUIGC.toast({title: "Erro", message: "Use a aba 'Anexos' na barra superior.", type: "danger"});
+            }
+        }
+
+        // ========================================================
+        // FUNÇÕES PADRÃO DOS ZOOMS
+        // ========================================================
+        function setSelectedZoomItem(selectedItem) {
+            if (selectedItem.inputId == "empresaColab") {
+                window["dptoObraColab"].disable(false);
+                var filter = "CODCOLIGADA," + selectedItem.COLIGADA;
+                if (selectedItem.CODFILIAL) filter += ",CODFILIAL," + selectedItem.CODFILIAL;
+                reloadZoomFilterValues("dptoObraColab", filter);
+            }
+
+            if (selectedItem.inputId == "dptoObraColab") {
+                window["nomeColaborador"].disable(false);
+                reloadZoomFilterValues("nomeColaborador", "CODSECAO," + selectedItem.CODIGO);
+            }
+
+            if (selectedItem.inputId == "nomeColaborador") {
+                $("#matricula").val(selectedItem.CHAPA || "");
+                $("#cargo").val(selectedItem.CARGO || "");
+                $("#dataAdmissao").val(selectedItem.DATAADMISSAO || "");
+                $("#tipoFuncionario").val(selectedItem.TIPOFUNCIONARIO || "");
+                $("#codSituacao").val(selectedItem.SITUACAO || "");
+                $("#estabilidade").val(selectedItem.ESTABILIDADE || "");
+                $("#gestor").val("Buscando gestor...");
+
+                var codSecao = Array.isArray(selectedItem.CODSECAO) ? selectedItem.CODSECAO[0] : selectedItem.CODSECAO;
+                var codColigada = Array.isArray(selectedItem.CODCOLIGADA) ? selectedItem.CODCOLIGADA[0] : selectedItem.CODCOLIGADA;
+
+                if (codSecao && codColigada) {
+                    var requestData = {
+                        "name": "ds_gestoresColaboradoresSecao",
+                        "fields": [],
+                        "constraints": [
+                            { "_field": "CODSECAO", "_initialValue": String(codSecao).trim(), "_finalValue": String(codSecao).trim(), "_type": 1, "_likeSearch": false },
+                            { "_field": "CODCOLIGADA", "_initialValue": String(codColigada).trim(), "_finalValue": String(codColigada).trim(), "_type": 1, "_likeSearch": false }
+                        ],
+                        "order": []
+                    };
+
+                    var processarRetorno = function (data) {
+                        var content = [];
+                        if (data && Array.isArray(data.values)) {
+                            content = data.values;
+                        } else if (data && data.content && Array.isArray(data.content.values)) {
+                            content = data.content.values;
+                        } else if (data && Array.isArray(data.content)) {
+                            content = data.content;
+                        } else if (Array.isArray(data)) {
+                            content = data;
+                        }
+
+                        if (content && content.length > 0) {
+                            var row = content[0];
+                            if (row.ERRO) {
+                                console.log("Erro processado pelo script no backend: " + row.ERRO);
+                                $("#gestor").val("Erro ao ler integração (F12)");
+                                return;
+                            }
+                            var codGestor = row.CHAPASUBST && String(row.CHAPASUBST) !== "null" ? String(row.CHAPASUBST).trim() : "";
+                            var nomeGestor = row.NOME1 && String(row.NOME1) !== "null" ? String(row.NOME1).trim() : "";
+
+                            if (codGestor !== "" && nomeGestor !== "") {
+                                $("#gestor").val(codGestor + " - " + nomeGestor);
+                            } else if (nomeGestor !== "") {
+                                $("#gestor").val(nomeGestor);
+                            } else if (codGestor !== "") {
+                                $("#gestor").val(codGestor);
+                            } else {
+                                $("#gestor").val("Gestor cadastrado sem nome ou código");
+                            }
+                        } else {
+                            $("#gestor").val("Nenhum gestor encontrado na tabela");
+                        }
+                    };
+
+                    try {
+                        if (typeof window.parent !== 'undefined' && window.parent.WCMAPI) {
+                            window.parent.WCMAPI.Create({
+                                url: "/api/public/ecm/dataset/datasets/",
+                                type: "POST",
+                                contentType: "application/json",
+                                data: JSON.stringify(requestData),
+                                success: processarRetorno,
+                                error: function (err) {
+                                    console.error("Erro OAuth/WCMAPI: ", err);
+                                    tentarFallback();
+                                }
+                            });
+                        } else {
+                            tentarFallback();
+                        }
+                    } catch (e) {
                         tentarFallback();
                     }
-                } catch(e) {
-                    tentarFallback();
-                }
 
-                function tentarFallback() {
-                    $.ajax({
-                        url: '/ecm/api/rest/ecm/dataset/getDataset',
-                        type: 'POST',
-                        contentType: 'application/json',
-                        data: JSON.stringify(requestData),
-                        success: processarRetorno,
-                        error: function(err) {
-                            console.error("Erro definitivo na requisição do gestor: ", err);
-                            $("#gestor").val("Falha de comunicação (401)");
-                        }
-                    });
+                    function tentarFallback() {
+                        $.ajax({
+                            url: '/ecm/api/rest/ecm/dataset/getDataset',
+                            type: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify(requestData),
+                            success: processarRetorno,
+                            error: function (err) {
+                                console.error("Erro definitivo na requisição do gestor: ", err);
+                                $("#gestor").val("Falha de comunicação (401)");
+                            }
+                        });
+                    }
+                } else {
+                    $("#gestor").val("Colaborador sem Seção/Coligada");
                 }
+            }
 
-            } else {
-                $("#gestor").val("Colaborador sem Seção/Coligada");
+            if (selectedItem.inputId && selectedItem.inputId.indexOf("descEvento") > -1) {
+                var index = selectedItem.inputId.split("___")[1];
+                var tipoEvento = selectedItem.VALHORDIAREF ? selectedItem.VALHORDIAREF.toUpperCase() : "";
+
+                $("#codEvento___" + index).val(selectedItem.CODIGO);
+                $("#tipoEvento___" + index).val(selectedItem.PROVDESCBASE);
+                $("#valorEvento___" + index).val(tipoEvento);
+
+                var campoValor = $("#valor___" + index);
+                campoValor.val("");
+                if (tipoEvento === "HORA") {
+                    campoValor.attr("placeholder", "00:00");
+                } else if (tipoEvento === "VALOR" || tipoEvento === "MONETARIO") {
+                    campoValor.attr("placeholder", "R$ 0,00");
+                } else {
+                    campoValor.attr("placeholder", "0,00");
+                }
             }
         }
-        
-        if (selectedItem.inputId && selectedItem.inputId.indexOf("descEvento") > -1) {
-            var index = selectedItem.inputId.split("___")[1];
-            var tipoEvento = selectedItem.VALHORDIAREF ? selectedItem.VALHORDIAREF.toUpperCase() : "";
-            
-            $("#codEvento___" + index).val(selectedItem.CODIGO);
-            $("#tipoEvento___" + index).val(selectedItem.PROVDESCBASE);
-            $("#valorEvento___" + index).val(tipoEvento);
-            
-            var campoValor = $("#valor___" + index);
-            campoValor.val(""); 
-            if (tipoEvento === "HORA") {
-                campoValor.attr("placeholder", "00:00");
-            } else if (tipoEvento === "VALOR" || tipoEvento === "MONETARIO") {
-                campoValor.attr("placeholder", "R$ 0,00");
-            } else {
-                campoValor.attr("placeholder", "0,00");
+
+        function removedZoomItem(removedItem) {
+            if (removedItem.inputId == "empresaColab") {
+                reloadZoomFilterValues("dptoObraColab", "");
+                if (window["dptoObraColab"]) { window["dptoObraColab"].clear(); window["dptoObraColab"].disable(true); }
+                reloadZoomFilterValues("nomeColaborador", "");
+                if (window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
+            }
+            if (removedItem.inputId == "dptoObraColab") {
+                reloadZoomFilterValues("nomeColaborador", "");
+                if (window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
+            }
+            if (removedItem.inputId == "nomeColaborador") {
+                $("#matricula, #cargo, #dataAdmissao, #estabilidade, #gestor, #tipoFuncionario, #codSituacao").val("");
+            }
+            if (removedItem.inputId && removedItem.inputId.indexOf("descEvento") > -1) {
+                var index = removedItem.inputId.split("___")[1];
+                $("#codEvento___" + index + ", #tipoEvento___" + index + ", #valorEvento___" + index).val("").attr("readonly", true);
+                $("#valor___" + index).val("").removeAttr("placeholder");
             }
         }
-    }
-
-    function removedZoomItem(removedItem) {
-        if (removedItem.inputId == "empresaColab") {
-            reloadZoomFilterValues("dptoObraColab", "");
-            if(window["dptoObraColab"]) { window["dptoObraColab"].clear(); window["dptoObraColab"].disable(true); }
-            reloadZoomFilterValues("nomeColaborador", "");
-            if(window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
-        }
-
-        if (removedItem.inputId == "dptoObraColab") {
-            reloadZoomFilterValues("nomeColaborador", "");
-            if(window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
-        }
-
-        if (removedItem.inputId == "nomeColaborador") {
-            $("#matricula, #cargo, #dataAdmissao, #estabilidade, #gestor, #tipoFuncionario, #codSituacao").val("");
-        }
-        
-        if (removedItem.inputId && removedItem.inputId.indexOf("descEvento") > -1) {
-            var index = removedItem.inputId.split("___")[1];
-            $("#codEvento___" + index + ", #tipoEvento___" + index + ", #valorEvento___" + index).val("").attr("readonly", true);
-            $("#valor___" + index).val("").removeAttr("placeholder"); 
-        }
-    }
-</script>
-
+    </script>
 </body>
 </html>

@@ -19,20 +19,33 @@ function validateForm(form) {
     // RESPOSTA RH (Atividade 4)
     // =========================================================
     if (atividade == 4) { 
-        if (form.getValue("cpDecisaoRH") == null || form.getValue("cpDecisaoRH") == "") { 
+        var decisao = form.getValue("cpDecisaoRH");
+        var parecerRH = form.getValue("cpParecercol2");
+        
+        if (decisao == null || decisao == "") { 
             msg += "- Decisão (Enviar solução ou Devolver);\n"; 
         }
-        if (form.getValue("cpDecisaoRH") == "Incorreto" && (form.getValue("cpParecercol2") == null || form.getValue("cpParecercol2") == "")) { 
+        if (decisao == "Incorreto" && (parecerRH == null || parecerRH == "" || String(parecerRH).trim() == "")) { 
             msg += "- É obrigatório preencher o Parecer do RH justificando a devolução.\n"; 
         }
     }
 
     // =========================================================
-    // AÇÃO SOLICITANTE / REABERTURA (Atividade 11)
+    // AÇÃO DO SOLICITANTE / REABERTURA (Atividade 11)
     // =========================================================
     if (atividade == 11) {
-        if (form.getValue("cpReaberturaChamado") == null || form.getValue("cpReaberturaChamado") == "") { 
+        var acao = form.getValue("cpReaberturaChamado");
+        var parecer = form.getValue("cpParecerReabertura");
+        
+        if (acao == null || acao == "") { 
             msg += "- Ação do Solicitante (Finalizar, Reencaminhar ou Cancelar);\n"; 
+        }
+        
+        // Exige o parecer apenas se a ação for 1 (Reencaminhar para o RH)
+        if (acao == "1") {
+            if (parecer == null || parecer == "" || String(parecer).trim() == "") {
+                msg += "- É obrigatório preencher a 'Resposta / Parecer' para justificar o reencaminhamento ao RH.\n";
+            }
         }
     }
 
