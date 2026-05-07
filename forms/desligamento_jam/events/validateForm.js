@@ -24,9 +24,11 @@ function validateForm(form) {
         
         if (decisao == null || decisao == "") { 
             msg += "- Decisão (Enviar solução ou Devolver);\n"; 
-        }
-        if (decisao == "Incorreto" && (parecerRH == null || parecerRH == "" || String(parecerRH).trim() == "")) { 
-            msg += "- É obrigatório preencher o Parecer do RH justificando a devolução.\n"; 
+        } else {
+            // ALTERAÇÃO: Se houver qualquer decisão (Correto ou Incorreto), exige o preenchimento do parecer
+            if (parecerRH == null || parecerRH == "" || String(parecerRH).trim() == "") { 
+                msg += "- É obrigatório preencher o Parecer do RH / Justificativa.\n"; 
+            }
         }
     }
 

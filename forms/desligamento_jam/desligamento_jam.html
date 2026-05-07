@@ -155,7 +155,6 @@
 </head>
 <body>
     <form name="form" role="form">
-        <!-- VARIÁVEIS OCULTAS RM -->
         <input type="hidden" id="TxtChapa" name="TxtChapa" />
         <input type="hidden" id="CodPessoa" name="CodPessoa" />
         <input type="hidden" id="TxtNomeCol" name="TxtNomeCol" />
@@ -171,7 +170,6 @@
         <input type="hidden" id="CODRECEBIMENTO" name="CODRECEBIMENTO" />
         <input type="hidden" id="CodFilialDestino" name="CodFilialDestino" />
         
-        <!-- VARIÁVEIS GLOBAIS DE AÇÃO (Gateway) -->
         <input type="text" id="cpReaberturaChamado" name="cpReaberturaChamado" style="display:none;" />
         <input type="text" id="cpParecerReabertura" name="cpParecerReabertura" style="display:none;" />
         <input type="text" id="cpRespGestor2" name="cpRespGestor2" style="display:none;" />
@@ -424,10 +422,8 @@
                 </div>
             </div>
 
-            <!-- TIMELINE LIMPA: Aqui os painéis preenchidos serão injetados dinamicamente -->
             <div id="historico-timeline"></div>
 
-            <!-- TABELA ORIGINAL OCULTA: Serve para gravar os dados Pai x Filho da Timeline -->
             <div class="tabelas-ocultas">
                 <table class="table" tablename="tbInteracoes" id="tbInteracoes" noaddbutton="true" nodeletebutton="true" style="border:none; margin:0; padding:0; width:100%;">
                     <thead><tr class="hide"><th></th></tr></thead>
@@ -437,7 +433,6 @@
                                 
                                 <input type="text" name="tipoInteracao" id="tipoInteracao" style="display:none;" />
                                 
-                                <!-- DIV 1: PAINEL SOLICITANTE INICIAL -->
                                 <div class="panel panel-default painel-obs-dinamico painel-solicitante-dinamico" style="margin-bottom: 30px;">
                                     <div class="panel-heading">
                                         <h3 class="panel-title">
@@ -468,7 +463,6 @@
                                     </div>
                                 </div>
                                 
-                                <!-- DIV 2: PAINEL BPO (OPERAÇÃO IRHO) -->
                                 <div class="panel panel-info painel-bpo-dinamico" style="margin-bottom: 30px;">
                                     <div class="panel-heading">
                                         <h3 class="panel-title">
@@ -491,17 +485,15 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <!-- Nova Div englobando o Parecer para Ocultar/Mostrar -->
                                         <div class="row linha-parecer-bpo" style="display: none;">
                                             <div class="col-md-12 form-group">
                                                 <label>Parecer do RH / Justificativa</label>
-                                                <textarea class="form-control" rows="3" name="cpParecercol2_tb" id="cpParecercol2_tb" onkeyup="$('#cpParecercol2').val(this.value)" onchange="$('#cpParecercol2').val(this.value)" placeholder="Escreva observações ou os motivos da devolução..."></textarea>
+                                                <textarea class="form-control" rows="3" name="cpParecercol2_tb" id="cpParecercol2_tb" onkeyup="$('#cpParecercol2').val(this.value)" onchange="$('#cpParecercol2').val(this.value)" placeholder="Escreva observações ou os motivos da decisão..."></textarea>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 
-                                <!-- DIV 3: PAINEL CORREÇÃO -->
                                 <div class="panel panel-danger painel-correcao-dinamico" style="margin-bottom: 30px;">
                                     <div class="panel-heading" style="background-color: #d9534f !important; color: white; border: none;">
                                         <h3 class="panel-title">
@@ -532,7 +524,6 @@
                                     </div>
                                 </div>
                                 
-                                <!-- DIV 4: PAINEL AÇÃO SOLICITANTE -->
                                 <div class="panel panel-primary painel-acao-dinamico" style="margin-bottom: 30px;">
                                     <div class="panel-heading">
                                         <h3 class="panel-title">
@@ -552,7 +543,6 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <!-- Nova Div englobando a Resposta para Ocultar/Mostrar dependendo da Ação -->
                                         <div class="row linha-parecer-acao" style="display: none;">
                                             <div class="col-md-12 form-group">
                                                 <label>Resposta / Parecer</label>
@@ -566,9 +556,7 @@
                         </tr>
                     </tbody>
                 </table>
-            </div> <!-- Fim Tabela Oculta -->
-            
-        </div>
+            </div> </div>
     </form>
     
     <script type="text/javascript">
@@ -647,7 +635,8 @@
             var $painel = $(obj).closest('.panel-body');
             var valor = $(obj).val();
             
-            if(valor === 'Incorreto') {
+            // ALTERAÇÃO APLICADA: Funciona tanto para Correto quanto para Incorreto
+            if(valor === 'Incorreto' || valor === 'Correto') {
                 $painel.find('.linha-parecer-bpo').slideDown(300);
             } else {
                 $painel.find('.linha-parecer-bpo').slideUp(300);
