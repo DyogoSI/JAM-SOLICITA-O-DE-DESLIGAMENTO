@@ -106,18 +106,30 @@
         ========================================= */
         .caixa-anexo { background-color: #f8fafd; border: 2px dashed #b1c8df; border-radius: 10px; padding: 20px; margin-top: 15px; }
         .caixa-anexo label { color: #1e5283 !important; font-size: 14px; display: block; margin-bottom: 10px; text-transform: none; font-weight: 600; }
+        
         .fluigFormAttachmentComponent { display: flex; width: 100%; gap: 8px; align-items: center; }
         .fluigFormAttachmentComponent input { flex: 1; min-width: 0; }
         .fluigFormAttachmentComponent_buttons { flex-shrink: 0; display: flex; gap: 5px; }
         .fluigFormAttachmentComponent_buttons .btn i { display: none !important; }
-        .fluigFormAttachmentComponent_buttons .btn, .btn-anexo-historico {
+        
+        .fluigFormAttachmentComponent_buttons .btn {
             width: 32px !important; height: 32px !important;
             background-repeat: no-repeat !important; background-position: center !important; background-size: 14px !important;
             padding: 0 !important; border-radius: 4px !important; transition: all 0.2s ease; cursor: pointer;
         }
         .fluigFormAttachmentBtnDeleteFile { background-color: #d9534f !important; border: 1px solid #d43f3a !important; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="%23ffffff" d="M135.2 17.7C140.6 6.8 151.7 0 163.8 0H284.2c12.1 0 23.2 6.8 28.6 17.7L320 32h96c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 96 0 81.7 0 64S14.3 32 32h96l7.2-14.3zM32 128H416V448c0 35.3-28.7 64-64 64H96c-35.3 0-64-28.7-64-64V128zm96 64c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16z"/></svg>') !important; }
         .fluigFormAttachmentBtnUploadFile { background-color: #5cb85c !important; border: 1px solid #4cae4c !important; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="%23ffffff" d="M364.2 83.8c-24.4-24.4-64-24.4-88.4 0l-184 184c-42.1 42.1-42.1 110.3 0 152.4s110.3 42.1 152.4 0l152-152c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-152 152c-64 64-167.6 64-231.6 0s-64-167.6 0-231.6l184-184c46.3-46.3 121.3-46.3 167.6 0s46.3 121.3 0 167.6l-176 176c-28.6 28.6-75 28.6-103.6 0s-28.6-75 0-103.6l144-144c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-144 144c-6.7 6.7-6.7 17.7 0 24.4s17.7 6.7 24.4 0l176-176c24.4-24.4 24.4-64 0-88.4z"/></svg>') !important; }
-        .fluigFormAttachmentBtnViewerFile, .btn-anexo-historico { background-color: #5bc0de !important; border: 1px solid #46b8da !important; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="%23ffffff" d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.4 78.1-95.4 92.9-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.8-35.7-46.1-87.7-92.9-131.1C433.5 68.8 368.8 32 288 32zM128 256a160 160 0 1 1 320 0 160 160 0 1 1 -320 0zm160 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>') !important; }
+        .fluigFormAttachmentBtnViewerFile { background-color: #5bc0de !important; border: 1px solid #46b8da !important; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="%23ffffff" d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.4 78.1-95.4 92.9-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.8-35.7-46.1-87.7-92.9-131.1C433.5 68.8 368.8 32 288 32zM128 256a160 160 0 1 1 320 0 160 160 0 1 1 -320 0zm160 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>') !important; }
+        
+        .btn-visualizar-injetado {
+            width: 32px !important; height: 32px !important;
+            background-color: #5bc0de !important; border: 1px solid #46b8da !important;
+            border-radius: 4px !important; cursor: pointer; display: inline-flex;
+            transition: background-color 0.2s;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="%23ffffff" d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.4 78.1-95.4 92.9-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.8-35.7-46.1-87.7-92.9-131.1C433.5 68.8 368.8 32 288 32zM128 256a160 160 0 1 1 320 0 160 160 0 1 1 -320 0zm160 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>') !important;
+            background-repeat: no-repeat !important; background-position: center !important; background-size: 14px !important;
+        }
+        .btn-visualizar-injetado:hover { background-color: #31b0d5 !important; }
         
         /* =========================================
            CHECKBOX & TABELA
@@ -451,10 +463,10 @@
                                             <div class="col-md-12">
                                                 <div class="caixa-anexo">
                                                     <label><span class="fluigicon fluigicon-paperclip"></span> Documento Anexo</label>
-                                                    <div class="fluigFormAttachmentComponent">
-                                                        <input type="text" class="form-control" readonly name="cpAnexoGeral_tb" id="cpAnexoGeral_tb" data-filename="Anexo_Geral_Recisao" data-accept="*">
-                                                        <div class="fluigFormAttachmentComponent_buttons area-botoes-anexo" style="display:none;">
-                                                            <button type="button" class="btn-anexo-historico btn-visualizar-injetado" title="Visualizar Anexo" style="display:none;"></button>
+                                                    <div style="display: flex; gap: 8px; align-items: center;">
+                                                        <input type="text" class="form-control" readonly name="cpAnexoGeral_tb" id="cpAnexoGeral_tb" data-filename="Anexo_Geral_Recisao" data-accept="*" style="flex: 1;">
+                                                        <div class="area-botoes-anexo" style="display:none;">
+                                                            <button type="button" class="btn-visualizar-injetado" title="Visualizar Anexo" style="display:none;"></button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -512,10 +524,10 @@
                                             <div class="col-md-12">
                                                 <div class="caixa-anexo">
                                                     <label><span class="fluigicon fluigicon-paperclip"></span> Documento Anexo (Correção)</label>
-                                                    <div class="fluigFormAttachmentComponent">
-                                                        <input type="text" class="form-control" readonly name="cpAnexoCorrecao_tb" id="cpAnexoCorrecao_tb" data-filename="Anexo_Correcao_Recisao" data-accept="*">
-                                                        <div class="fluigFormAttachmentComponent_buttons area-botoes-anexo" style="display:none;">
-                                                            <button type="button" class="btn-anexo-historico btn-visualizar-injetado" title="Visualizar Anexo" style="display:none;"></button>
+                                                    <div style="display: flex; gap: 8px; align-items: center;">
+                                                        <input type="text" class="form-control" readonly name="cpAnexoCorrecao_tb" id="cpAnexoCorrecao_tb" data-filename="Anexo_Correcao_Recisao" data-accept="*" style="flex: 1;">
+                                                        <div class="area-botoes-anexo" style="display:none;">
+                                                            <button type="button" class="btn-visualizar-injetado" title="Visualizar Anexo" style="display:none;"></button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -561,6 +573,62 @@
     
     <script type="text/javascript">
         $(document).ready(function () {
+            
+            // =========================================================================
+            // SOLUÇÃO MÁXIMA E DEFINITIVA PARA ANEXOS (CORS + FORÇA BRUTA)
+            // =========================================================================
+            var originUrl = window.location.origin;
+
+            // 1. Substitui na raiz as URLs globais do Fluig
+            if (typeof WCMAPI !== "undefined") {
+                WCMAPI.serverURL = originUrl;
+                WCMAPI.serverContextURL = originUrl;
+            }
+            if (typeof parent !== "undefined" && parent.WCMAPI) {
+                parent.WCMAPI.serverURL = originUrl;
+                parent.WCMAPI.serverContextURL = originUrl;
+            }
+
+            // 2. Interceptador AJAX rigoroso
+            var fixCORSGlobal = function(options) {
+                if (options.url && (options.url.indexOf("/ecm/upload") !== -1 || options.url.indexOf("/api/public/") !== -1 || options.url.indexOf("createDocument") !== -1)) {
+                    options.url = options.url.replace(/^https?:\/\/[^\/]+/, originUrl);
+                    options.crossDomain = false;
+                    options.xhrFields = { withCredentials: true };
+                }
+            };
+            if (typeof parent !== "undefined" && parent.$) { parent.$.ajaxPrefilter(fixCORSGlobal); }
+            if (typeof window !== "undefined" && window.$) { window.$.ajaxPrefilter(fixCORSGlobal); }
+
+            // 3. Sistema de "Força Bruta": Garante que o nome vai pro campo mesmo se o plugin falhar
+            var forcaBrutaAnexo = function(event, xhr, settings) {
+                if (settings.url && settings.url.indexOf("/ecm/upload") !== -1 && xhr.status === 200) {
+                    try {
+                        var cloneInput = parent.document.getElementById("ecm-navigation-inputFile-clone");
+                        
+                        if (cloneInput) {
+                            var targetId = cloneInput.getAttribute("data-inputid");     
+                            var targetName = cloneInput.getAttribute("data-filename");  
+                            
+                            if (targetId && targetName) {
+                                setTimeout(function() {
+                                    var $campoAlvo = $('#' + targetId);
+                                    if ($campoAlvo.length > 0 && $campoAlvo.val() === '') {
+                                        $campoAlvo.val(targetName).trigger('change');
+                                    }
+                                }, 600); 
+                            }
+                        }
+                    } catch(e) { console.log("Erro no fallback de anexos: ", e); }
+                }
+            };
+
+            $(document).ajaxComplete(forcaBrutaAnexo);
+            if (typeof parent !== "undefined" && parent.$) {
+                parent.$(parent.document).off('ajaxComplete.forcaBruta').on('ajaxComplete.forcaBruta', forcaBrutaAnexo);
+            }
+            // =========================================================================
+
             setTimeout(function () {
                 if (window["dptoObraColab"]) window["dptoObraColab"].disable(true);
                 if (window["nomeColaborador"]) window["nomeColaborador"].disable(true);
@@ -570,14 +638,12 @@
                 
                 $(".fluigicon-trash").hide();
 
-                // Lógica de visualização do Checklist (Exclusivo da Atv 4)
                 if (atvAtual == 4) {
                     $("#divCheckList").show();
                 } else if (modo === "VIEW") {
-                    $("#divCheckList").hide(); // Garante que não apareça na visualização histórica
+                    $("#divCheckList").hide();
                 }
 
-                // CONSTRUÇÃO LÓGICA DO HISTÓRICO (Ignorado em Modo Visualização)
                 if (modo !== "VIEW") {
                     var $clonedRows = $("input[id^='tipoInteracao___']").closest("tr");
                     var totalRows = $clonedRows.length;
@@ -603,9 +669,7 @@
             }, 1200);
         });
 
-        // ========================================================
         // APLICAÇÃO DE MÁSCARA DINÂMICA NO CAMPO "VALOR"
-        // ========================================================
         $(document).on('input', 'input[name^="valor___"]', function (e) {
             var index = this.name.split('___')[1];
             var tipo = $("#valorEvento___" + index).val();
@@ -627,15 +691,10 @@
             }
         });
 
-        // ========================================================
-        // FUNÇÕES DE CRIAÇÃO E CONGELAMENTO DO HISTÓRICO
-        // ========================================================
-        
         window.tratarAcaoBPO = function(obj) {
             var $painel = $(obj).closest('.panel-body');
             var valor = $(obj).val();
             
-            // ALTERAÇÃO APLICADA: Funciona tanto para Correto quanto para Incorreto
             if(valor === 'Incorreto' || valor === 'Correto') {
                 $painel.find('.linha-parecer-bpo').slideDown(300);
             } else {
@@ -645,12 +704,11 @@
             }
         }
 
-        // Nova função para mostrar/esconder o parecer da Ação do Solicitante
         window.tratarAcaoSolicitante = function(obj) {
             var $painel = $(obj).closest('.panel-body');
             var valor = $(obj).val();
             
-            if(valor === '1') { // 1 = Reencaminhar (Devolver para o RH)
+            if(valor === '1') {
                 $painel.find('.linha-parecer-acao').slideDown(300);
             } else {
                 $painel.find('.linha-parecer-acao').slideUp(300);
@@ -663,7 +721,6 @@
             var rowId = null;
             var $linhas = $("input[id^='tipoInteracao___']").closest("tr");
             
-            // Procura se a última linha gerada pelo fluig está vazia (evita duplicação)
             if ($linhas.length > 0) {
                 var $ultima = $linhas.last();
                 var tipoAtual = $ultima.find("input[id^='tipoInteracao___']").val();
@@ -672,9 +729,7 @@
                 }
             }
             
-            if (!rowId) {
-                rowId = wdkAddChild('tbInteracoes');
-            }
+            if (!rowId) { rowId = wdkAddChild('tbInteracoes'); }
             
             $(".fluigicon-trash").hide();
             
@@ -685,19 +740,19 @@
 
             if (tipo === "SOLICITANTE") {
                 $linha.find(".painel-solicitante-dinamico").show();
-                $("#cpAnexoGeral_tb___" + rowId).fluigFormAttachment({ showActionButton: true, prefixName: true });
+                setTimeout(function() {
+                    $("#cpAnexoGeral_tb___" + rowId).fluigFormAttachment({ showActionButton: true, prefixName: true });
+                }, 150);
             } else if (tipo === "CORRECAO") {
                 $linha.find(".painel-correcao-dinamico").show();
-                $("#cpAnexoCorrecao_tb___" + rowId).fluigFormAttachment({ showActionButton: true, prefixName: true });
+                setTimeout(function() {
+                    $("#cpAnexoCorrecao_tb___" + rowId).fluigFormAttachment({ showActionButton: true, prefixName: true });
+                }, 150);
             } else if (tipo === "BPO") {
                 $linha.find(".painel-bpo-dinamico").show();
                 $("#cpRespGestor2_tb___" + rowId).val($("#cpRespGestor2").val());
-                $("#cpDecisaoRH").val("");
-                $("#cpParecercol2").val("");
             } else if (tipo === "ACAO") {
                 $linha.find(".painel-acao-dinamico").show();
-                $("#cpReaberturaChamado").val("");
-                $("#cpParecerReabertura").val("");
             }
         }
 
@@ -725,13 +780,11 @@
                 var secoesFixas = ["#painelSolicitante", "#painelColaborador", "#painelRescisao", "#divCheckList", "#divProventos"];
 
                 $.each(secoesFixas, function(i, secao) {
-                    // Checklist só deve ficar readonly se não for a atv 4
                     if (secao === "#divCheckList" && atvAtual == 4 && modo !== "VIEW") return;
 
                     $(secao).find("input, select, textarea").prop("readonly", true).css("pointer-events", "none").css("background-color", "#f4f6f9");
                     $(secao).find("input[type=checkbox]").css("pointer-events", "none");
                     
-                    // Bloqueio Forçado para Campos Zoom (Select2)
                     $(secao).find(".select2-container").css("pointer-events", "none");
                     $(secao).find(".select2-selection").css("background-color", "#f4f6f9");
 
@@ -838,7 +891,6 @@
                 var decisaoBPO = getFieldValue($linha, "cpDecisaoRH_tb");
                 var parecerBPO = getFieldValue($linha, "cpParecercol2_tb");
                 var acaoChamado = getFieldValue($linha, "cpReaberturaChamado_tb");
-                var parecerAcao = getFieldValue($linha, "cpParecerReabertura_tb");
                 
                 if (tipo === "") {
                     if (obsCor !== "") tipo = "CORRECAO";
@@ -890,7 +942,6 @@
                     $painelAExtrair.show();
                     $painelAExtrair.find(".titulo-painel-acao").text("Ação do Solicitante " + contAcao);
                     
-                    // Exibe a div do parecer no histórico SE a ação foi "1" (Reencaminhar)
                     if (acaoChamado === "1") {
                         $painelAExtrair.find(".linha-parecer-acao").show();
                     } else {
@@ -905,11 +956,12 @@
             });
         }
 
+        // CORREÇÃO: Utilizando indexOf para buscar o anexo no histórico congelado
         function abrirAnexoFluigNativo(fileName) {
             try {
                 if (!parent.ECM || !parent.ECM.attachmentTable) return;
 
-                var attachIndex = parent.ECM.attachmentTable.getData().findIndex(function(a) { return a.description === fileName; });
+                var attachIndex = parent.ECM.attachmentTable.getData().findIndex(function(a) { return a.description.indexOf(fileName) > -1; });
                 
                 if (attachIndex === -1) {
                     FLUIGC.toast({title: "Atenção", message: "Anexo não encontrado. Acesse pela aba 'Anexos'.", type: "warning"});
@@ -932,19 +984,39 @@
         }
 
         // ========================================================
-        // FUNÇÕES PADRÃO DOS ZOOMS
+        // FUNÇÕES PADRÃO DOS ZOOMS COM A AMARRAÇÃO DOS FILTROS
         // ========================================================
         function setSelectedZoomItem(selectedItem) {
+            
+            // 1. QUANDO SELECIONAR A EMPRESA-FILIAL
             if (selectedItem.inputId == "empresaColab") {
                 window["dptoObraColab"].disable(false);
+                
                 var filter = "CODCOLIGADA," + selectedItem.COLIGADA;
                 if (selectedItem.CODFILIAL) filter += ",CODFILIAL," + selectedItem.CODFILIAL;
                 reloadZoomFilterValues("dptoObraColab", filter);
+
+                // Guarda a Coligada e Filial em variáveis globais para a próxima etapa
+                window.ColigadaSelecionada = selectedItem.COLIGADA;
+                window.FilialSelecionada = selectedItem.CODFILIAL || "";
             }
 
+            // 2. QUANDO SELECIONAR O DPTO/OBRA
             if (selectedItem.inputId == "dptoObraColab") {
                 window["nomeColaborador"].disable(false);
-                reloadZoomFilterValues("nomeColaborador", "CODSECAO," + selectedItem.CODIGO);
+                
+                // Concatena Seção, Coligada e Filial no filtro do Colaborador
+                var filterColab = "CODSECAO," + selectedItem.CODIGO;
+                
+                // Resgata a coligada/filial das variáveis globais
+                var codCol = selectedItem.CODCOLIGADA || window.ColigadaSelecionada;
+                var codFil = selectedItem.CODFILIAL || window.FilialSelecionada;
+
+                if (codCol) { filterColab += ",CODCOLIGADA," + codCol; }
+                if (codFil) { filterColab += ",CODFILIAL," + codFil; }
+
+                // Recarrega o zoom de Colaboradores aplicando todos os filtros juntos
+                reloadZoomFilterValues("nomeColaborador", filterColab);
             }
 
             if (selectedItem.inputId == "nomeColaborador") {
@@ -1065,19 +1137,27 @@
         }
 
         function removedZoomItem(removedItem) {
+            
             if (removedItem.inputId == "empresaColab") {
                 reloadZoomFilterValues("dptoObraColab", "");
                 if (window["dptoObraColab"]) { window["dptoObraColab"].clear(); window["dptoObraColab"].disable(true); }
                 reloadZoomFilterValues("nomeColaborador", "");
                 if (window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
+                
+                // Limpa a memória das variáveis de filtro para evitar vazamento entre seleções
+                window.ColigadaSelecionada = "";
+                window.FilialSelecionada = "";
             }
+            
             if (removedItem.inputId == "dptoObraColab") {
                 reloadZoomFilterValues("nomeColaborador", "");
                 if (window["nomeColaborador"]) { window["nomeColaborador"].clear(); window["nomeColaborador"].disable(true); }
             }
+            
             if (removedItem.inputId == "nomeColaborador") {
                 $("#matricula, #cargo, #dataAdmissao, #estabilidade, #gestor, #tipoFuncionario, #codSituacao").val("");
             }
+            
             if (removedItem.inputId && removedItem.inputId.indexOf("descEvento") > -1) {
                 var index = removedItem.inputId.split("___")[1];
                 $("#codEvento___" + index + ", #tipoEvento___" + index + ", #valorEvento___" + index).val("").attr("readonly", true);
